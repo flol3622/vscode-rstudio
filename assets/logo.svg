@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Four panes: source, environment, console, plots">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c8fe0"/><stop offset="1" stop-color="#1f4f9e"/></linearGradient></defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g)"/>
+  <g fill="#fff">
+    <rect x="22" y="24" width="47" height="46" rx="7"/>
+    <rect x="75" y="24" width="31" height="32" rx="7" fill-opacity=".82"/>
+    <rect x="22" y="76" width="47" height="28" rx="7" fill-opacity=".82"/>
+    <rect x="75" y="62" width="31" height="42" rx="7"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="4" fill="none">
+    <path d="M30 36h16M30 46h28M36 56h20" stroke="#8fb5e8"/>
+    <path d="M30 36h16" stroke="#3f8f5b"/>
+    <path d="M30 86l6 5-6 5M42 96h12" stroke="#2f66b5"/>
+    <path d="M82 36h17M82 45h11" stroke="#6d9bd8"/>
+  </g>
+  <path d="M80 96l8-13 6 6 8-17" fill="none" stroke="#e69f00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#1f4f9e"><circle cx="80" cy="96" r="3"/><circle cx="88" cy="83" r="3"/><circle cx="94" cy="89" r="3"/><circle cx="102" cy="72" r="3"/></g>
+</svg>

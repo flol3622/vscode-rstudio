@@ -1,0 +1,278 @@
+// RStudio-style keybindings for VS Code on macOS.
+// Source of truth: rstudio/rstudio Commands.cmd.xml (Mac variants). "Cmd" in RStudio = Cmd on Mac;
+// "Ctrl" stays Ctrl. Bindings are scoped with `when` so VS Code defaults keep working outside R files.
+// Language ids: r = R script, rmd = R Markdown (REditorSupport), quarto = Quarto (.qmd).
+// Commands starting with `rstudio.` come from the companion extension.
+//
+// NOTE: for Ctrl+<key> bindings to work while the terminal (R console) has focus, the commands must be
+// listed in `terminal.integrated.commandsToSkipShell` (see KEYBINDINGS.md).
+[
+  // ───────────────────────── Execute ─────────────────────────
+
+  // Run Current Line or Selection  (Cmd+Enter) -- runs and advances the cursor
+  { "key": "cmd+enter", "command": "rstudio.editor.run", "when": "editorTextFocus && editorLangId == 'r'" },
+  { "key": "cmd+enter", "command": "rstudio.editor.run", "when": "editorTextFocus && editorLangId == 'rmd'" },
+  { "key": "cmd+enter", "command": "rstudio.editor.run", "when": "editorTextFocus && editorLangId == 'quarto' && !findInputFocussed && !replaceInputFocussed" },
+
+  // Run Current Line or Selection, without moving cursor  (Option+Enter)
+  { "key": "alt+enter", "command": "rstudio.editor.runRetainCursor", "when": "editorTextFocus && editorLangId == 'r'" },
+  { "key": "alt+enter", "command": "rstudio.editor.runRetainCursor", "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'quarto')" },
+
+  // Source Active File with Echo  (Cmd+Shift+Enter, R scripts)
+  { "key": "cmd+shift+enter", "command": "rstudio.editor.sourceWithEcho", "when": "editorTextFocus && editorLangId == 'r'" },
+  // Run Current Chunk  (Cmd+Shift+Enter in R Markdown / Quarto; RStudio uses the same key for chunks)
+  { "key": "cmd+shift+enter", "command": "rstudio.editor.runCurrentChunk", "when": "editorTextFocus && editorLangId == 'rmd'" },
+  { "key": "cmd+shift+enter", "command": "rstudio.editor.runCurrentChunk", "when": "editorTextFocus && editorLangId == 'quarto' && !findInputFocussed && !replaceInputFocussed" },
+
+  // Source Active File  (Cmd+Shift+S)
+  { "key": "cmd+shift+s", "command": "rstudio.editor.source", "when": "editorTextFocus && editorLangId == 'r'" },
+
+  // Run All  (Cmd+Option+R)
+  { "key": "cmd+alt+r", "command": "rstudio.editor.runAll", "when": "editorTextFocus && editorLangId == 'r'" },
+  { "key": "cmd+alt+r", "command": "rstudio.editor.runAll", "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'quarto')" },
+
+  // Run from Document Start to Current Line  (Cmd+Option+B)
+  { "key": "cmd+alt+b", "command": "rstudio.editor.runFromBeginningToLine", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+  // Run from Current Line to Document End  (Cmd+Option+E)
+  { "key": "cmd+alt+e", "command": "rstudio.editor.runFromLineToEnd", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+
+  // Run Current Chunk  (Cmd+Option+C)
+  { "key": "cmd+alt+c", "command": "r.runCurrentChunk", "when": "editorTextFocus && editorLangId == 'r'" },
+  { "key": "cmd+alt+c", "command": "rstudio.editor.runCurrentChunk", "when": "editorTextFocus && editorLangId == 'rmd'" },
+  { "key": "cmd+alt+c", "command": "rstudio.editor.runCurrentChunk", "when": "editorTextFocus && editorLangId == 'quarto' && !findInputFocussed && !replaceInputFocussed" },
+
+  // Run Next Chunk  (Cmd+Option+N)
+  { "key": "cmd+alt+n", "command": "rstudio.editor.runNextChunk", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+
+  // Run All Chunks Above  (Cmd+Option+Shift+P)
+  { "key": "cmd+shift+alt+p", "command": "rstudio.editor.runChunksAbove", "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'quarto')" },
+
+  // RStudio's Cmd+Option+P is "Re-Run Previous Code Execution" (no VS Code equivalent): drop the
+  // R / Quarto extensions' own use of that key so it does not do something different.
+  { "key": "cmd+alt+p", "command": "-r.runAboveChunks", "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'r')" },
+  { "key": "cmd+alt+p", "command": "-quarto.runPreviousCell", "when": "editorTextFocus && editorLangId == 'quarto' && !findInputFocussed && !replaceInputFocussed" },
+  { "key": "cmd+alt+p", "command": "-quarto.runPreviousCell", "when": "activeCustomEditorId == 'quarto.visualEditor'" },
+
+  // Send Selection to Terminal  (Cmd+Option+Enter)
+  { "key": "cmd+alt+enter", "command": "workbench.action.terminal.runSelectedText", "when": "editorTextFocus" },
+
+  // ───────────────────── Knit / Render / Build ─────────────────────
+
+  // Knit Document  (Cmd+Shift+K, R Markdown)
+  { "key": "cmd+shift+k", "command": "rstudio.editor.knit", "when": "editorTextFocus && editorLangId == 'rmd'" },
+  // Render Document  (Cmd+Shift+K, Quarto)  -- quarto.preview renders and opens the preview like RStudio
+  { "key": "cmd+shift+k", "command": "quarto.preview", "when": "editorTextFocus && editorLangId == 'quarto'" },
+
+  // Install Package and Restart  (Cmd+Shift+B)
+  { "key": "cmd+shift+b", "command": "rstudio.build.buildAll", "when": "rstudio.build.type" },
+  // Load All (devtools::load_all)  (Ctrl+Shift+L on Mac)
+  { "key": "cmd+shift+l", "command": "rstudio.build.loadAll", "when": "rstudio.build.type == 'package'" },
+  // Check Package  (Cmd+Shift+E)
+  { "key": "cmd+shift+e", "command": "rstudio.build.check", "when": "rstudio.build.type == 'package'" },
+  // Test Package  (Cmd+Shift+T)
+  { "key": "cmd+shift+t", "command": "rstudio.build.test", "when": "rstudio.build.type == 'package'" },
+  // Document Package (roxygenize)  (Ctrl+Shift+D on Mac)
+  { "key": "cmd+shift+d", "command": "rstudio.build.document", "when": "rstudio.build.type == 'package'" },
+
+  // ───────────────────── R session / console ─────────────────────
+
+  // Restart R Session  (Cmd+Shift+0 on Mac; Cmd+Shift+F10 is the Windows/Linux key, kept as an extra)
+  { "key": "cmd+shift+0", "command": "rstudio.restartR" },
+  { "key": "cmd+shift+f10", "command": "rstudio.restartR" },
+
+  // Move Focus to Source  (Ctrl+1)
+  { "key": "ctrl+1", "command": "rstudio.focusSource" },
+  { "key": "ctrl+1", "command": "-workbench.action.focusFirstEditorGroup" },
+  // Move Focus to Console  (Ctrl+2)
+  { "key": "ctrl+2", "command": "rstudio.console.focus" },
+  { "key": "ctrl+2", "command": "-workbench.action.focusSecondEditorGroup" },
+  // Clear Console  (Ctrl+L)
+  { "key": "ctrl+l", "command": "rstudio.clearConsole", "args": { "terminal": true }, "when": "terminalFocus" },
+  { "key": "ctrl+l", "command": "rstudio.clearConsole", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+
+  // New Terminal  (Option+Shift+R)
+  { "key": "alt+shift+r", "command": "rstudio.session.newTerminal" },
+  // Move Focus to Terminal  (Option+Shift+M)
+  { "key": "alt+shift+m", "command": "workbench.action.terminal.focus" },
+  // Previous / Next Terminal  (Shift+Option+F11 / F12)
+  { "key": "shift+alt+f11", "command": "workbench.action.terminal.focusPrevious", "when": "terminalFocus" },
+  { "key": "shift+alt+f12", "command": "workbench.action.terminal.focusNext", "when": "terminalFocus" },
+
+  // ───────────────────── Code authoring ─────────────────────
+
+  // Insert Assignment Operator  (Option+-)
+  { "key": "alt+-", "command": "rstudio.insertAssign", "when": "editorTextFocus && !editorReadonly && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+  // Insert Pipe Operator  (Cmd+Shift+M)
+  { "key": "cmd+shift+m", "command": "rstudio.insertPipe", "when": "editorTextFocus && !editorReadonly && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+  // Insert Section  (Cmd+Shift+R, and Ctrl+Shift+R on Mac)
+  // Option+- and Cmd+Shift+M also work in the R console, like RStudio
+  // (R console only: other terminals, e.g. zsh, keep their own keys)
+  { "key": "alt+-", "command": "workbench.action.terminal.sendSequence", "args": { "text": " <- " }, "when": "terminalFocus && rstudio.rConsoleActive" },
+  { "key": "cmd+shift+m", "command": "workbench.action.terminal.sendSequence", "args": { "text": " |> " }, "when": "terminalFocus && rstudio.rConsoleActive && config.rstudio.useNativePipe" },
+  { "key": "cmd+shift+m", "command": "workbench.action.terminal.sendSequence", "args": { "text": " %>% " }, "when": "terminalFocus && rstudio.rConsoleActive && !config.rstudio.useNativePipe" },
+  { "key": "cmd+shift+r", "command": "rstudio.insertSection", "when": "editorTextFocus && !editorReadonly && editorLangId == 'r'" },
+  { "key": "ctrl+shift+r", "command": "rstudio.insertSection", "when": "editorTextFocus && !editorReadonly && editorLangId == 'r'" },
+  // Insert Chunk  (Cmd+Option+I)
+  { "key": "cmd+alt+i", "command": "rstudio.insertChunk", "when": "editorTextFocus && !editorReadonly && (editorLangId == 'rmd' || editorLangId == 'quarto')" },
+
+  // Comment/Uncomment Lines  (Cmd+Shift+C)
+  { "key": "cmd+shift+c", "command": "editor.action.commentLine", "when": "editorTextFocus && !editorReadonly" },
+  // Reindent Lines  (Cmd+I)
+  { "key": "cmd+i", "command": "editor.action.reindentselectedlines", "when": "editorTextFocus && !editorReadonly" },
+  // Reformat Selection  (Cmd+Shift+A) -- Air formatter handles R through the standard format commands
+  // (R, R Markdown, Quarto: the extension's rstudio.editor.reformatSelection, which reformats the statement at the
+  // cursor when nothing is selected, like RStudio; these two are for the other languages)
+  { "key": "cmd+shift+a", "command": "editor.action.formatSelection", "when": "editorTextFocus && !editorReadonly && editorHasSelection && editorLangId != 'r' && editorLangId != 'rmd' && editorLangId != 'quarto'" },
+  { "key": "cmd+shift+a", "command": "editor.action.formatDocument", "when": "editorTextFocus && !editorReadonly && !editorHasSelection && editorLangId != 'r' && editorLangId != 'rmd' && editorLangId != 'quarto'" },
+  // Rename in Scope  (Cmd+Option+Shift+M)
+  { "key": "cmd+alt+shift+m", "command": "rstudio.editor.renameInScope", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly" },
+  { "key": "cmd+alt+shift+m", "command": "editor.action.changeAll", "when": "editorTextFocus && !editorReadonly && editorLangId != 'r' && editorLangId != 'rmd' && editorLangId != 'quarto'" },
+
+  // Delete Line  (Cmd+D)
+  { "key": "cmd+d", "command": "editor.action.deleteLines", "when": "editorTextFocus && !editorReadonly" },
+  // Copy Lines Up / Down  (Cmd+Option+Up / Down)
+  { "key": "cmd+alt+up", "command": "editor.action.copyLinesUpAction", "when": "editorTextFocus && !editorReadonly" },
+  { "key": "cmd+alt+down", "command": "editor.action.copyLinesDownAction", "when": "editorTextFocus && !editorReadonly" },
+  // Move Lines Up / Down  (Option+Up / Down) -- already the VS Code default, listed for completeness
+  { "key": "alt+up", "command": "editor.action.moveLinesUpAction", "when": "editorTextFocus && !editorReadonly" },
+  { "key": "alt+down", "command": "editor.action.moveLinesDownAction", "when": "editorTextFocus && !editorReadonly" },
+  // Add Cursor Above / Below  (Ctrl+Option+Up / Down)
+  { "key": "ctrl+alt+up", "command": "editor.action.insertCursorAbove", "when": "editorTextFocus" },
+  { "key": "ctrl+alt+down", "command": "editor.action.insertCursorBelow", "when": "editorTextFocus" },
+  // Expand / Shrink Selection  (Cmd+Option+Shift+Up / Down)
+  { "key": "cmd+alt+shift+up", "command": "editor.action.smartSelect.expand", "when": "editorTextFocus" },
+  { "key": "cmd+alt+shift+down", "command": "editor.action.smartSelect.shrink", "when": "editorTextFocus" },
+
+  // Fold / Unfold  (Cmd+Option+L / Cmd+Option+Shift+L)
+  { "key": "cmd+alt+l", "command": "editor.fold", "when": "editorTextFocus" },
+  { "key": "cmd+alt+shift+l", "command": "editor.unfold", "when": "editorTextFocus" },
+  // Fold All / Unfold All  (Cmd+Option+O / Cmd+Option+Shift+O)
+  { "key": "cmd+alt+o", "command": "editor.foldAll", "when": "editorTextFocus" },
+  { "key": "cmd+alt+shift+o", "command": "editor.unfoldAll", "when": "editorTextFocus" },
+
+  // Jump to Matching Brace/Paren  (Ctrl+P)
+  { "key": "ctrl+p", "command": "editor.action.jumpToBracket", "when": "editorTextFocus" },
+  // Select to Matching Brace/Paren  (Ctrl+Shift+E on Mac)
+  { "key": "ctrl+shift+e", "command": "editor.action.selectToBracket", "when": "editorTextFocus" },
+
+  // ───────────────────── Navigation ─────────────────────
+
+  // Show Function Help  (F1)
+  { "key": "f1", "command": "rstudio.help.atCursor", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+  // Go To Function Definition  (F2)
+  { "key": "f2", "command": "editor.action.revealDefinition", "when": "editorHasDefinitionProvider && editorTextFocus" },
+  // Go To File/Function  (Ctrl+.)
+  { "key": "ctrl+.", "command": "rstudio.editor.goToFileFunction" },
+  // Jump To... (function in current file)  (Cmd+Option+Shift+J)
+  { "key": "cmd+alt+shift+j", "command": "rstudio.editor.jumpTo", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+  { "key": "cmd+alt+shift+j", "command": "workbench.action.gotoSymbol", "when": "!editorTextFocus || (editorLangId != 'r' && editorLangId != 'rmd' && editorLangId != 'quarto')" },
+  // Go to Line  (Cmd+Option+Shift+G)
+  { "key": "cmd+alt+shift+g", "command": "workbench.action.gotoLine" },
+  // Show Document Outline  (Cmd+Shift+O)
+  { "key": "cmd+shift+o", "command": "rstudio.editor.showOutline", "when": "!view.outline.visible" },
+  { "key": "cmd+shift+o", "command": "rstudio.editor.hideOutline", "when": "view.outline.visible" },
+  // Find Usages  (Cmd+Option+U)
+  { "key": "cmd+alt+u", "command": "editor.action.goToReferences", "when": "editorHasReferenceProvider && editorTextFocus" },
+  // Back / Forward in source  (Cmd+F9 / Cmd+F10)
+  { "key": "cmd+f9", "command": "workbench.action.navigateBack" },
+  { "key": "cmd+f10", "command": "workbench.action.navigateForward" },
+  // Replace and Find  (Cmd+Shift+J)
+  { "key": "cmd+shift+j", "command": "editor.action.replaceOne", "when": "editorFocus && findWidgetVisible" },
+  // Next / Previous Chunk  (Cmd+PageDown / Cmd+PageUp, R Markdown; Quarto has its own on the same keys)
+  { "key": "cmd+pagedown", "command": "r.goToNextChunk", "when": "editorTextFocus && editorLangId == 'rmd'" },
+  { "key": "cmd+pageup", "command": "r.goToPreviousChunk", "when": "editorTextFocus && editorLangId == 'rmd'" },
+  // Find in Files  (Cmd+Shift+F) -- already the VS Code default
+  { "key": "cmd+shift+f", "command": "workbench.action.findInFiles" },
+
+  // ───────────────────── Files and tabs ─────────────────────
+
+  // New R Script  (Cmd+Shift+N)
+  { "key": "cmd+shift+n", "command": "workbench.action.files.newUntitledFile", "args": { "languageId": "r" } },
+  // Close All Tabs  (Cmd+Shift+W)
+  { "key": "cmd+shift+w", "command": "workbench.action.closeAllEditors" },
+  // Close Other Tabs  (Cmd+Option+Shift+W)
+  { "key": "cmd+alt+shift+w", "command": "workbench.action.closeOtherEditors" },
+  // Next / Previous Tab  (Ctrl+Tab / Ctrl+Shift+Tab, Ctrl+Option+Right / Left, Ctrl+F12 / Ctrl+F11)
+  { "key": "ctrl+tab", "command": "workbench.action.nextEditor" },
+  { "key": "ctrl+shift+tab", "command": "workbench.action.previousEditor" },
+  { "key": "ctrl+alt+right", "command": "workbench.action.nextEditor" },
+  { "key": "ctrl+alt+left", "command": "workbench.action.previousEditor" },
+  { "key": "ctrl+f12", "command": "workbench.action.nextEditor" },
+  { "key": "ctrl+f11", "command": "workbench.action.previousEditor" },
+  // First / Last Tab  (Ctrl+Option+Shift+Left / Right)
+  { "key": "ctrl+alt+shift+left", "command": "workbench.action.firstEditorInGroup" },
+  { "key": "ctrl+alt+shift+right", "command": "workbench.action.lastEditorInGroup" },
+  // Switch to Tab  (Ctrl+Shift+.)
+  { "key": "ctrl+shift+.", "command": "workbench.action.showAllEditors" },
+
+  // ───────────────────── Panes ─────────────────────
+
+  // Show Help / History / Files / Plots / Packages / Environment / Viewer  (Ctrl+3 ... Ctrl+9)
+  { "key": "ctrl+3", "command": "rstudio.panes.show", "args": "help" },
+  { "key": "ctrl+3", "command": "-workbench.action.focusThirdEditorGroup" },
+  { "key": "ctrl+4", "command": "rstudio.panes.show", "args": "history" },
+  { "key": "ctrl+4", "command": "-workbench.action.focusFourthEditorGroup" },
+  { "key": "ctrl+5", "command": "rstudio.panes.show", "args": "files" },
+  { "key": "ctrl+5", "command": "-workbench.action.focusFifthEditorGroup" },
+  { "key": "ctrl+6", "command": "rstudio.panes.show", "args": "plots" },
+  { "key": "ctrl+6", "command": "-workbench.action.focusSixthEditorGroup" },
+  { "key": "ctrl+7", "command": "rstudio.panes.show", "args": "packages" },
+  { "key": "ctrl+7", "command": "-workbench.action.focusSeventhEditorGroup" },
+  { "key": "ctrl+8", "command": "rstudio.panes.show", "args": "environment" },
+  { "key": "ctrl+8", "command": "-workbench.action.focusEighthEditorGroup" },
+  { "key": "ctrl+9", "command": "rstudio.panes.show", "args": "viewer" },
+  { "key": "ctrl+9", "command": "-workbench.action.lastEditorInGroup" },
+  // Zoom Help / History / Files / Plots / Packages / Environment / Viewer  (Ctrl+Shift+3 ... 9): maximize its pane
+  { "key": "ctrl+shift+3", "command": "rstudio.panes.show", "args": { "tab": "help", "zoom": true } },
+  { "key": "ctrl+shift+4", "command": "rstudio.panes.show", "args": { "tab": "history", "zoom": true } },
+  { "key": "ctrl+shift+5", "command": "rstudio.panes.show", "args": { "tab": "files", "zoom": true } },
+  { "key": "ctrl+shift+6", "command": "rstudio.panes.show", "args": { "tab": "plots", "zoom": true } },
+  { "key": "ctrl+shift+7", "command": "rstudio.panes.show", "args": { "tab": "packages", "zoom": true } },
+  { "key": "ctrl+shift+8", "command": "rstudio.panes.show", "args": { "tab": "environment", "zoom": true } },
+  { "key": "ctrl+shift+9", "command": "rstudio.panes.show", "args": { "tab": "viewer", "zoom": true } },
+  // Move Focus to Version Control  (Cmd+F1)
+  { "key": "cmd+f1", "command": "workbench.view.scm", "when": "!(editorTextFocus && editorLangId == 'quarto')" },
+  // Move Focus to Find in Files  (Cmd+F6)
+  { "key": "cmd+f6", "command": "workbench.view.search" },
+
+  // Zoom Source  (Ctrl+Shift+1)
+  { "key": "ctrl+shift+1", "command": "workbench.action.maximizeEditorHideSidebar" },
+  // Zoom Console  (Ctrl+Shift+2)
+  { "key": "ctrl+shift+2", "command": "runCommands", "args": { "commands": [ "rstudio.focusConsole", "workbench.action.toggleMaximizedPanel" ] } },
+  // Show All Panes  (Ctrl+Shift+0)
+  { "key": "ctrl+shift+0", "command": "rstudio.resetLayout" },
+
+  // ───────────────────── Plots and Help ─────────────────────
+
+  // Previous / Next Plot  (Cmd+Option+F11 / F12; Cmd+Shift+PageUp / PageDown)
+  { "key": "cmd+alt+f11", "command": "rstudio.plots.prev" },
+  { "key": "cmd+alt+f12", "command": "rstudio.plots.next" },
+  { "key": "cmd+shift+pageup", "command": "rstudio.plots.prev", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+  { "key": "cmd+shift+pagedown", "command": "rstudio.plots.next", "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')" },
+  // Help Back / Forward  (Shift+Option+F2 / F3)
+  { "key": "shift+alt+f2", "command": "rstudio.help.back" },
+  { "key": "shift+alt+f3", "command": "rstudio.help.forward" },
+
+  // ───────────────────── Debug ─────────────────────
+
+  // Toggle Breakpoint  (Shift+F9)
+  { "key": "shift+f9", "command": "editor.debug.action.toggleBreakpoint", "when": "editorTextFocus" },
+  // Step Over (F10), Step Into (Shift+F4), Finish function (Shift+F7), Continue (Shift+F5), Stop (Shift+F8)
+  { "key": "shift+f4", "command": "workbench.action.debug.stepInto", "when": "inDebugMode" },
+  { "key": "shift+f7", "command": "workbench.action.debug.stepOut", "when": "inDebugMode" },
+  { "key": "shift+f5", "command": "workbench.action.debug.continue", "when": "inDebugMode" },
+  { "key": "shift+f8", "command": "workbench.action.debug.stop", "when": "inDebugMode" },
+
+  // ───────────────────── Source control ─────────────────────
+
+  // Next / Previous Change  (Cmd+Option+PageDown / PageUp)
+  { "key": "cmd+alt+pagedown", "command": "workbench.action.editor.nextChange", "when": "editorTextFocus" },
+  { "key": "cmd+alt+pageup", "command": "workbench.action.editor.previousChange", "when": "editorTextFocus" },
+
+  // ───────────────────── Other ─────────────────────
+
+  // Keyboard Shortcuts Quick Reference  (Option+Shift+K)
+  { "key": "alt+shift+k", "command": "rstudio.shortcutsHelp" },
+  // Toggle Full Screen  (Ctrl+Cmd+F) -- already the VS Code default
+  { "key": "ctrl+cmd+f", "command": "workbench.action.toggleFullScreen" }
+]

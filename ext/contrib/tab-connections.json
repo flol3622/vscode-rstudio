@@ -1,0 +1,6 @@
+{
+  "commands": [
+    { "command": "rstudio.connections.new", "title": "New Connection…", "category": "RStudio" },
+    { "command": "rstudio.connections.refresh", "title": "Refresh Connection Data", "category": "RStudio" }
+  ]
+}

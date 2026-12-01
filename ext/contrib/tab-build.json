@@ -1,0 +1,193 @@
+{
+  "commands": [
+    {
+      "command": "rstudio.build.buildAll",
+      "title": "Build All (Install and Restart)",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.installAndRestart",
+      "title": "Install Package and Restart",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.cleanAndInstall",
+      "title": "Clean and Install Package",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.installWithConfigureArgs",
+      "title": "Install Package with Configure Args…",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.test",
+      "title": "Test Package",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.check",
+      "title": "Check Package",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.document",
+      "title": "Document Package",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.loadAll",
+      "title": "Load All (devtools)",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.buildSource",
+      "title": "Build Source Package",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.buildBinary",
+      "title": "Build Binary Package",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.clean",
+      "title": "Clean All",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.cleanAndRebuild",
+      "title": "Clean and Rebuild",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.render",
+      "title": "Render Project / Build Website",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.preview",
+      "title": "Preview Quarto Project",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.configure",
+      "title": "Configure Build Tools…",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.stop",
+      "title": "Stop Build",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.build.clearOutput",
+      "title": "Clear Build Output",
+      "category": "RStudio"
+    }
+  ],
+  "menus": {
+    "commandPalette": [
+      {
+        "command": "rstudio.build.buildAll",
+        "when": "rstudio.build.type"
+      },
+      {
+        "command": "rstudio.build.installAndRestart",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.cleanAndInstall",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.installWithConfigureArgs",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.test",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.check",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.document",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.loadAll",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.buildSource",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.buildBinary",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.clean",
+        "when": "rstudio.build.type"
+      },
+      {
+        "command": "rstudio.build.cleanAndRebuild",
+        "when": "rstudio.build.type"
+      },
+      {
+        "command": "rstudio.build.render",
+        "when": "rstudio.build.type == 'quarto' || rstudio.build.type == 'website'"
+      },
+      {
+        "command": "rstudio.build.preview",
+        "when": "rstudio.build.type == 'quarto'"
+      },
+      {
+        "command": "rstudio.build.configure",
+        "when": "rstudio.build.type"
+      },
+      {
+        "command": "rstudio.build.stop",
+        "when": "rstudio.build.type"
+      },
+      {
+        "command": "rstudio.build.clearOutput",
+        "when": "rstudio.build.type"
+      }
+    ]
+  },
+  "keybindings": [
+    {
+      "command": "rstudio.build.buildAll",
+      "key": "ctrl+shift+b",
+      "mac": "cmd+shift+b",
+      "when": "rstudio.build.type"
+    },
+    {
+      "command": "rstudio.build.check",
+      "key": "ctrl+shift+e",
+      "mac": "cmd+shift+e",
+      "when": "rstudio.build.type == 'package'"
+    },
+    {
+      "command": "rstudio.build.test",
+      "key": "ctrl+shift+t",
+      "mac": "cmd+shift+t",
+      "when": "rstudio.build.type == 'package'"
+    },
+    {
+      "command": "rstudio.build.loadAll",
+      "key": "ctrl+shift+l",
+      "mac": "cmd+shift+l",
+      "when": "rstudio.build.type == 'package'"
+    },
+    {
+      "command": "rstudio.build.document",
+      "key": "ctrl+shift+d",
+      "mac": "cmd+shift+d",
+      "when": "rstudio.build.type == 'package'"
+    }
+  ]
+}

@@ -1,0 +1,2326 @@
+{
+  "name": "rstudio-mode",
+  "displayName": "RStudio Mode",
+  "description": "RStudio-style commands, theme, layout and right-hand panes (Environment, History, Files, Plots, Packages, Help, Viewer) for VS Code.",
+  "version": "0.5.1",
+  "publisher": "local",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:r",
+    "onLanguage:rmd",
+    "onLanguage:quarto"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "RStudio Textmate",
+        "uiTheme": "vs",
+        "path": "./themes/rstudio-textmate-color-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rstudio.insertAssign",
+        "title": "Insert Assignment Operator (<-)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.insertPipe",
+        "title": "Insert Pipe Operator",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.insertSection",
+        "title": "Insert Section",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.insertChunk",
+        "title": "Insert Code Chunk",
+        "category": "RStudio",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rstudio.restartR",
+        "title": "Restart R",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.focusConsole",
+        "title": "Move Focus to Console",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.focusSource",
+        "title": "Move Focus to Source",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.clearConsole",
+        "title": "Clear Console",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.runFromStart",
+        "title": "Run From Start to Current Line",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.runToEnd",
+        "title": "Run From Current Line to End",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.resetLayout",
+        "title": "Reset Layout (4 panes)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.plots.prev",
+        "title": "Previous Plot",
+        "category": "RStudio",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "rstudio.plots.next",
+        "title": "Next Plot",
+        "category": "RStudio",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "rstudio.plots.zoom",
+        "title": "Zoom Plot",
+        "category": "RStudio",
+        "icon": "$(zoom-in)"
+      },
+      {
+        "command": "rstudio.plots.export",
+        "title": "Export Plot...",
+        "category": "RStudio",
+        "icon": "$(export)"
+      },
+      {
+        "command": "rstudio.plots.remove",
+        "title": "Remove Plot",
+        "category": "RStudio",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "rstudio.plots.clearAll",
+        "title": "Clear All Plots",
+        "category": "RStudio",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "rstudio.projectMenu",
+        "title": "Project Menu",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.panes.show",
+        "title": "Show Pane Tab",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.environment",
+        "title": "Show Environment",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.history",
+        "title": "Show History",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.files",
+        "title": "Show Files",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.plots",
+        "title": "Show Plots",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.packages",
+        "title": "Show Packages",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.help",
+        "title": "Show Help",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.viewer",
+        "title": "Show Viewer",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.search",
+        "title": "Search R Help…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.atCursor",
+        "title": "Help on the Word Under the Cursor",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.back",
+        "title": "Help: Back",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.forward",
+        "title": "Help: Forward",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.show",
+        "title": "Show Help Page",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.viewer.open",
+        "title": "Open in Viewer",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.environment.refresh",
+        "title": "Refresh Environment",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.menu",
+        "title": "Menu (File, Edit, Code, View, Plots, Session, Build, Debug, Profile, Tools, Help)",
+        "category": "RStudio",
+        "icon": "$(menu)"
+      },
+      {
+        "command": "rstudio.addins",
+        "title": "Addins",
+        "category": "RStudio",
+        "icon": "$(extensions)"
+      },
+      {
+        "command": "rstudio.addins.browse",
+        "title": "Browse Addins…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.addins.run",
+        "title": "Run Addin (package, binding)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.shortcutsHelp",
+        "title": "Keyboard Shortcut Quick Reference",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.newDocument",
+        "title": "New File of a Type (R Script, R Markdown, Quarto, Text…)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.chrome.newFile",
+        "title": "New File (toolbar)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.chrome.newProject",
+        "title": "New Project (toolbar)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.rHelp",
+        "title": "R Help",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.cheatSheets",
+        "title": "Cheat Sheets",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.docs",
+        "title": "RStudio Docs",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.about",
+        "title": "About RStudio Mode",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.session.interrupt",
+        "title": "Interrupt R",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.terminate",
+        "title": "Terminate R…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.restartClearOutput",
+        "title": "Restart R and Clear Output",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.restartRunAllChunks",
+        "title": "Restart R and Run All Chunks",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.setWdToSource",
+        "title": "Set Working Directory: To Source File Location",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.setWdToFilesPane",
+        "title": "Set Working Directory: To Files Pane Location",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.chooseDirectory",
+        "title": "Set Working Directory: Choose Directory…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.loadWorkspace",
+        "title": "Load Workspace…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.saveWorkspaceAs",
+        "title": "Save Workspace As…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.clearWorkspace",
+        "title": "Clear Workspace…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.quit",
+        "title": "Quit Session…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.newTerminal",
+        "title": "Open New Terminal",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.sourceAsJob",
+        "title": "Source as Background Job…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.showJobs",
+        "title": "Show Background Jobs",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.stopAllJobs",
+        "title": "Stop All Background Jobs",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.console.focus",
+        "title": "Move Focus to Console (scroll to bottom)",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.console.clearButton",
+        "title": "Clear Console",
+        "category": "Session",
+        "icon": {
+          "light": "media/console/broom.svg",
+          "dark": "media/console/broom.svg"
+        }
+      },
+      {
+        "command": "rstudio.console.interruptBusy",
+        "title": "Interrupt R",
+        "category": "Session",
+        "icon": {
+          "light": "media/console/interrupt.svg",
+          "dark": "media/console/interrupt.svg"
+        }
+      },
+      {
+        "command": "rstudio.console.interruptIdle",
+        "title": "Interrupt R",
+        "category": "Session",
+        "icon": {
+          "light": "media/console/interrupt-idle.svg",
+          "dark": "media/console/interrupt-idle.svg"
+        }
+      },
+      {
+        "command": "rstudio.console.workingDirectoryMenu",
+        "title": "R Working Directory…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.importDataset",
+        "title": "Import Dataset (kind: base, readr, excel, spss, sas, stata)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.exportPlot",
+        "title": "Export Plot (Save as Image, Save as PDF, Copy to Clipboard)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.updatePackages",
+        "title": "Check for Package Updates…",
+        "category": "Tools"
+      },
+      {
+        "command": "rstudio.debug.onError.message",
+        "title": "On Error: Message Only",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.debug.onError.inspector",
+        "title": "On Error: Error Inspector",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.debug.onError.break",
+        "title": "On Error: Break in Code",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.debug.debugonce",
+        "title": "Debug Function (debugonce)…",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.profile.start",
+        "title": "Start Profiling",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.stop",
+        "title": "Stop Profiling",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.toggle",
+        "title": "Start/Stop Profiling",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.selectedLines",
+        "title": "Profile Selected Line(s)",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.open",
+        "title": "Open Profile…",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.openFromUrl",
+        "title": "Open File from Web URL…",
+        "category": "File"
+      },
+      {
+        "command": "rstudio.session.new",
+        "title": "New Session",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.notebook.runChunkAt",
+        "title": "Run Chunk",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.runAboveAt",
+        "title": "Run All Chunks Above",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.clearOutput",
+        "title": "Clear Output",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.clearAllOutput",
+        "title": "Clear All Output",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.collapseAllOutput",
+        "title": "Collapse All Output",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.expandAllOutput",
+        "title": "Expand All Output",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.toggleOutput",
+        "title": "Collapse/Expand Chunk Output",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.chunkOptions",
+        "title": "Modify Chunk Options…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.enableInline",
+        "title": "Enable Inline Chunk Output…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.notebook.visualMode",
+        "title": "Use Visual Editor",
+        "category": "RStudio",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "rstudio.globalOptions",
+        "title": "Global Options…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.projectOptions",
+        "title": "Project Options…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.toolsMenu",
+        "title": "Tools Menu…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.compilePdf",
+        "title": "Compile PDF",
+        "category": "RStudio",
+        "icon": "$(file-pdf)"
+      },
+      {
+        "command": "rstudio.editor.run",
+        "title": "Run Selected Line(s)",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/run.svg",
+          "dark": "media/source/run.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.runRetainCursor",
+        "title": "Run Selected Line(s), Keep Cursor",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.rerunPrevious",
+        "title": "Re-Run Previous Code Region",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/rerun.svg",
+          "dark": "media/source/rerun.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.runAll",
+        "title": "Run All",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/run.svg",
+          "dark": "media/source/run.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.runAllChunks",
+        "title": "Run All Chunks",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/run.svg",
+          "dark": "media/source/run.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.runCurrentChunk",
+        "title": "Run Current Chunk",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runNextChunk",
+        "title": "Run Next Chunk",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runChunksAbove",
+        "title": "Run All Chunks Above",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runChunksBelow",
+        "title": "Run All Chunks Below",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runSetupChunk",
+        "title": "Run Setup Chunk",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.toggleRunSetupChunkAutomatically",
+        "title": "Run Setup Chunk Automatically",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.restartRunAllChunks",
+        "title": "Restart R and Run All Chunks",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runFromBeginningToLine",
+        "title": "Run From Beginning To Line",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runFromLineToEnd",
+        "title": "Run From Line to End",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runFunction",
+        "title": "Run Function Definition",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.runSection",
+        "title": "Run Code Section",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.source",
+        "title": "Source",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/source.svg",
+          "dark": "media/source/source.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.sourceWithEcho",
+        "title": "Source with Echo",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/source.svg",
+          "dark": "media/source/source.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.sourceAsJob",
+        "title": "Source as Background Job…",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/source.svg",
+          "dark": "media/source/source.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.toggleSourceOnSave",
+        "title": "Source on Save",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/source-on-save.svg",
+          "dark": "media/source/source-on-save.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.toggleKnitOnSave",
+        "title": "Knit on Save",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/source-on-save.svg",
+          "dark": "media/source/source-on-save.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.toggleRenderOnSave",
+        "title": "Render on Save",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/source-on-save.svg",
+          "dark": "media/source/source-on-save.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.knit",
+        "title": "Knit Document",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/knit.svg",
+          "dark": "media/source/knit.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.knitToHtml",
+        "title": "Knit to HTML",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/knit.svg",
+          "dark": "media/source/knit.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.knitToPdf",
+        "title": "Knit to PDF",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/knit.svg",
+          "dark": "media/source/knit.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.knitToWord",
+        "title": "Knit to Word",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/knit.svg",
+          "dark": "media/source/knit.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.knitWithParameters",
+        "title": "Knit with Parameters…",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/knit.svg",
+          "dark": "media/source/knit.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.render",
+        "title": "Render Document",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/render.svg",
+          "dark": "media/source/render.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.previewInWindow",
+        "title": "Preview in Window",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.previewInViewer",
+        "title": "Preview in Viewer Pane",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.previewNone",
+        "title": "(No Preview)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.chunkOutputInline",
+        "title": "Chunk Output Inline (not available)",
+        "category": "RStudio",
+        "enablement": "false"
+      },
+      {
+        "command": "rstudio.editor.chunkOutputInConsole",
+        "title": "Chunk Output in Console",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.findReplace",
+        "title": "Find/Replace",
+        "category": "RStudio",
+        "icon": "$(search)"
+      },
+      {
+        "command": "rstudio.editor.extractFunction",
+        "title": "Extract Function",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.extractVariable",
+        "title": "Extract Variable",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.renameInScope",
+        "title": "Rename in Scope",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.reflowComment",
+        "title": "Reflow Comment",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.commentUncomment",
+        "title": "Comment/Uncomment Lines",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.insertRoxygenSkeleton",
+        "title": "Insert Roxygen Skeleton",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.reindent",
+        "title": "Reindent Lines",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.reformatSelection",
+        "title": "Reformat Selection",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.reformatDocument",
+        "title": "Reformat Document",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.showDiagnostics",
+        "title": "Show Diagnostics",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.jumpTo",
+        "title": "Jump To…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.goToFileFunction",
+        "title": "Go To File/Function…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.showOutline",
+        "title": "Show Document Outline",
+        "category": "RStudio",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "rstudio.editor.hideOutline",
+        "title": "Hide Document Outline",
+        "category": "RStudio",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "rstudio.editor.toggleOutline",
+        "title": "Toggle Document Outline",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.goToNextSection",
+        "title": "Go to Next Section",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.goToPreviousSection",
+        "title": "Go to Previous Section",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.editor.insertChunk",
+        "title": "Insert Chunk…",
+        "category": "RStudio",
+        "icon": {
+          "light": "media/source/insert-chunk.svg",
+          "dark": "media/source/insert-chunk.svg"
+        }
+      },
+      {
+        "command": "rstudio.editor.insertChunkR",
+        "title": "R",
+        "category": "Insert Chunk"
+      },
+      {
+        "command": "rstudio.editor.insertChunkBash",
+        "title": "Bash",
+        "category": "Insert Chunk"
+      },
+      {
+        "command": "rstudio.editor.insertChunkD3",
+        "title": "D3",
+        "category": "Insert Chunk"
+      },
+      {
+        "command": "rstudio.editor.insertChunkPython",
+        "title": "Python",
+        "category": "Insert Chunk"
+      },
+      {
+        "command": "rstudio.editor.insertChunkRcpp",
+        "title": "Rcpp",
+        "category": "Insert Chunk"
+      },
+      {
+        "command": "rstudio.editor.insertChunkSQL",
+        "title": "SQL",
+        "category": "Insert Chunk"
+      },
+      {
+        "command": "rstudio.editor.insertChunkStan",
+        "title": "Stan",
+        "category": "Insert Chunk"
+      },
+      {
+        "command": "rstudio.build.buildAll",
+        "title": "Build All (Install and Restart)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.installAndRestart",
+        "title": "Install Package and Restart",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.cleanAndInstall",
+        "title": "Clean and Install Package",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.installWithConfigureArgs",
+        "title": "Install Package with Configure Args…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.test",
+        "title": "Test Package",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.check",
+        "title": "Check Package",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.document",
+        "title": "Document Package",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.loadAll",
+        "title": "Load All (devtools)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.buildSource",
+        "title": "Build Source Package",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.buildBinary",
+        "title": "Build Binary Package",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.clean",
+        "title": "Clean All",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.cleanAndRebuild",
+        "title": "Clean and Rebuild",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.render",
+        "title": "Render Project / Build Website",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.preview",
+        "title": "Preview Quarto Project",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.configure",
+        "title": "Configure Build Tools…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.stop",
+        "title": "Stop Build",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.build.clearOutput",
+        "title": "Clear Build Output",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.connections.new",
+        "title": "New Connection…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.connections.refresh",
+        "title": "Refresh Connection Data",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.files.goTo",
+        "title": "Files: Go To Directory",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.files.currentDir",
+        "title": "Files: Current Directory",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.git.commit",
+        "title": "Commit…",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.reviewChanges",
+        "title": "Review Changes",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.diffActive",
+        "title": "Diff Active Source Document",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.historyActive",
+        "title": "Show History of Active Source Document",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.revertActive",
+        "title": "Revert Active Source Document…",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.history",
+        "title": "Show History",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.pull",
+        "title": "Pull Branches",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.pullRebase",
+        "title": "Pull with Rebase",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.push",
+        "title": "Push Branch",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.newBranch",
+        "title": "New Branch…",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.shell",
+        "title": "Shell…",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.refresh",
+        "title": "Refresh Git Status",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.git.show",
+        "title": "Show Git",
+        "category": "Version Control"
+      },
+      {
+        "command": "rstudio.newProject",
+        "title": "New Project…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.openProject",
+        "title": "Open Project…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.openProjectNewSession",
+        "title": "Open Project in New Session…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.closeProject",
+        "title": "Close Project",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.newFile",
+        "title": "New File",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.newRScript",
+        "title": "New R Script",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.newRMarkdown",
+        "title": "New R Markdown…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.newQuartoDocument",
+        "title": "New Quarto Document…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.newShinyApp",
+        "title": "New Shiny Web App…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.installPackages",
+        "title": "Install Packages…",
+        "category": "RStudio"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "rstudioPanes",
+          "title": "RStudio",
+          "icon": "images/rstudio.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "rstudioConsole",
+          "title": "Console",
+          "icon": "images/console.svg"
+        }
+      ],
+      "activitybar": [
+        {
+          "id": "rstudioTools",
+          "title": "Tools",
+          "icon": "images/tools.svg"
+        }
+      ]
+    },
+    "views": {
+      "rstudioPanes": [
+        {
+          "type": "webview",
+          "id": "rstudio.panes",
+          "name": "RStudio"
+        }
+      ],
+      "rstudioConsole": [
+        {
+          "id": "rstudio.paneConsole",
+          "name": "Console",
+          "when": "false"
+        }
+      ],
+      "rstudioTools": [
+        {
+          "id": "rstudio.paneTools",
+          "name": "Tools",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RStudio Mode",
+      "properties": {
+        "rstudio.useNativePipe": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert the native pipe |> with 'RStudio: Insert Pipe Operator'. When false, insert the magrittr pipe %>%."
+        },
+        "rstudio.autoStartConsole": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start an R console (R extension terminal) at startup and when an R, R Markdown or Quarto file is opened, if none exists. Focus stays in the editor."
+        },
+        "rstudio.autoArrangeViews": {
+          "type": "boolean",
+          "default": true,
+          "description": "On first activation (and after an update of the layout), build RStudio's layout: the RStudio panes (Environment, History, Files, Plots, Packages, Help, Viewer) in the secondary side bar; the R console alone in the bottom panel; Problems, Output, Debug Console, Ports, Git, the R extension's Workspace and Help views in a hidden 'Tools' side bar. Use 'RStudio: Reset Layout' to redo it."
+        },
+        "rstudio.sectionWidth": {
+          "type": "integer",
+          "default": 75,
+          "minimum": 20,
+          "maximum": 200,
+          "description": "Total width of the section header line inserted by 'RStudio: Insert Section' (# Label ------). RStudio pads to about this width."
+        },
+        "rstudio.plots.autoReveal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Switch to the Plots tab (without taking focus) when a new plot is drawn."
+        },
+        "rstudio.renameConsole": {
+          "type": "boolean",
+          "default": true,
+          "description": "Rename the R console like RStudio's console header (R 4.6.2 · ~/demo/). The R extension finds its terminal by name, so this only applies when 'r.alwaysUseActiveTerminal' is true."
+        },
+        "rstudio.files.showHidden": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show hidden files (names starting with a dot) in the Files tab."
+        },
+        "rstudio.viewer.autoReveal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Switch to the Viewer tab when R shows an htmlwidget, a Shiny app or another local web page."
+        },
+        "rstudio.help.autoReveal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Switch to the Help tab when R shows a help page (?topic)."
+        },
+        "rstudio.panes.layout": {
+          "type": "object",
+          "default": {
+            "top": [
+              "environment",
+              "history",
+              "connections",
+              "build",
+              "git"
+            ],
+            "bottom": [
+              "files",
+              "plots",
+              "packages",
+              "help",
+              "viewer"
+            ]
+          },
+          "description": "Which tabs are in the top and bottom right-hand panes, in order Tabs listed in \"hidden\" are not shown. (RStudio: Tools > Global Options > Pane Layout). Tab ids: environment, history, connections, build, git, files, plots, packages, help, viewer.",
+          "properties": {
+            "top": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "bottom": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hidden": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rstudio.console.autoRestart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restart the R console automatically when the R process ends (q(), crash) instead of showing 'R session ended' with a Start New Session button."
+        },
+        "rstudio.rmarkdown.chunkOutputInline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show output inline for all R Markdown and Quarto documents (a chunk_output_type in the YAML header wins)."
+        },
+        "rstudio.rmarkdown.chunkToolbar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Run, Run Above and chunk options above each code chunk."
+        },
+        "rstudio.rmarkdown.notebookPreviewOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write the .nb.html file when a document whose output is html_notebook is saved (from the output shown; no code is run)."
+        },
+        "rstudio.general.defaultWorkingDirectory": {
+          "type": "string",
+          "default": "~",
+          "description": "Working directory of new R sessions when no folder is open in the window (RStudio: Global Options > General > Default working directory (when not in a project))."
+        },
+        "rstudio.general.alwaysSaveHistory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the R console history (.Rhistory in the starting directory, or R_HISTFILE) when R exits, even when the workspace is not saved (RStudio: Always save history). A project's .Rproj AlwaysSaveHistory: Yes/No overrides it."
+        },
+        "rstudio.help.fontSize": {
+          "type": "number",
+          "default": 10,
+          "minimum": 6,
+          "maximum": 36,
+          "description": "Font size of the Help pane, in points (1 pt = 4/3 px) (RStudio: Global Options > Appearance > Help panel font size)."
+        },
+        "rstudio.packages.cranMirror": {
+          "type": "string",
+          "default": "",
+          "description": "Primary CRAN repository URL set as options(repos = c(CRAN = ...)) in new R sessions. Empty: keep R's own setting (Rprofile)."
+        },
+        "rstudio.packages.secureDownload": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use secure download method for HTTP: libcurl downloads and an https:// CRAN repository."
+        },
+        "rstudio.rmarkdown.showOutline": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the document outline when an R Markdown or Quarto document is opened."
+        },
+        "rstudio.rmarkdown.previewIn": {
+          "type": "string",
+          "enum": [
+            "window",
+            "viewer",
+            "none"
+          ],
+          "enumDescriptions": [
+            "Open the rendered document in a window (browser).",
+            "Show it in the Viewer pane.",
+            "Do not preview."
+          ],
+          "default": "window",
+          "description": "Where the output of Knit / Render is previewed (RStudio: Global Options > R Markdown > Show output preview in)."
+        },
+        "rstudio.python.interpreter": {
+          "type": "string",
+          "default": "",
+          "description": "Python interpreter used by reticulate in new R sessions (RETICULATE_PYTHON, unless already set). Empty: reticulate chooses."
+        },
+        "rstudio.sweave.weaveRnwUsing": {
+          "type": "string",
+          "enum": [
+            "Sweave",
+            "knitr"
+          ],
+          "default": "Sweave",
+          "description": "Weave Rnw files using Sweave or knitr (Compile PDF). The project's .Rproj RnwWeave overrides it."
+        },
+        "rstudio.sweave.latexProgram": {
+          "type": "string",
+          "enum": [
+            "pdflatex",
+            "xelatex",
+            "lualatex"
+          ],
+          "default": "pdflatex",
+          "description": "Typeset LaTeX into PDF using this program (Compile PDF). The project's .Rproj LaTeX overrides it."
+        },
+        "rstudio.sweave.pdfPreview": {
+          "type": "string",
+          "enum": [
+            "vscode",
+            "system",
+            "none"
+          ],
+          "enumDescriptions": [
+            "In an editor tab beside the source (needs a PDF viewer extension; otherwise the system viewer).",
+            "In the system PDF viewer.",
+            "No preview."
+          ],
+          "default": "vscode",
+          "description": "Preview the PDF after Compile PDF."
+        },
+        "rstudio.rmarkdown.runSetupChunkAutomatically": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the chunk named \"setup\" first when you run a chunk of an R Markdown or Quarto document and it has not run yet in this R session (RStudio: Run menu > Run Setup Chunk Automatically)."
+        },
+        "rstudio.git.reviewChangesWindow": {
+          "type": "string",
+          "enum": [
+            "editor",
+            "window"
+          ],
+          "enumDescriptions": [
+            "Open Review Changes as a tab in the editor area.",
+            "Open Review Changes in its own window, like RStudio."
+          ],
+          "default": "editor",
+          "description": "Where the Git \"Review Changes\" window opens."
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "rstudio.console.interruptBusy",
+          "when": "view == terminal && rstudio.rConsoleActive && rstudio.rBusy",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rstudio.console.interruptIdle",
+          "when": "view == terminal && rstudio.rConsoleActive && !rstudio.rBusy",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rstudio.console.clearButton",
+          "when": "view == terminal && rstudio.rConsoleActive",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [],
+      "editor/title": [
+        {
+          "command": "rstudio.notebook.visualMode",
+          "when": "resourceScheme != untitled && editorLangId == rmd || resourceScheme != untitled && editorLangId == quarto",
+          "group": "navigation@9"
+        },
+        {
+          "command": "rstudio.compilePdf",
+          "when": "resourceExtname =~ /^\\.[RrSs]nw$/",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rstudio.editor.toggleSourceOnSave",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r",
+          "group": "navigation@10",
+          "toggled": "rstudio.source.onSave"
+        },
+        {
+          "command": "rstudio.editor.toggleKnitOnSave",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd",
+          "group": "navigation@10",
+          "toggled": "rstudio.source.onSave"
+        },
+        {
+          "command": "rstudio.editor.toggleRenderOnSave",
+          "when": "resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto",
+          "group": "navigation@10",
+          "toggled": "config.quarto.render.renderOnSave"
+        },
+        {
+          "command": "rstudio.editor.findReplace",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r || resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd || resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto",
+          "group": "navigation@11"
+        },
+        {
+          "submenu": "rstudio.source.rmdSettings",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd",
+          "group": "navigation@12"
+        },
+        {
+          "submenu": "rstudio.source.codeTools",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r || resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd || resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto",
+          "group": "navigation@13"
+        },
+        {
+          "submenu": "rstudio.source.insertChunk",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd || resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto",
+          "group": "navigation@14"
+        },
+        {
+          "command": "rstudio.editor.run",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r",
+          "group": "navigation@15"
+        },
+        {
+          "command": "rstudio.editor.rerunPrevious",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r",
+          "group": "navigation@16"
+        },
+        {
+          "submenu": "rstudio.source.runMenu",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd || resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto",
+          "group": "navigation@16"
+        },
+        {
+          "command": "rstudio.editor.showOutline",
+          "when": "(resourceLangId == r || resourceScheme == untitled && editorLangId == r || resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd || resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto) && !view.outline.visible",
+          "group": "navigation@20"
+        },
+        {
+          "command": "rstudio.editor.hideOutline",
+          "when": "(resourceLangId == r || resourceScheme == untitled && editorLangId == r || resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd || resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto) && view.outline.visible",
+          "group": "navigation@20",
+          "toggled": "true"
+        },
+        {
+          "submenu": "rstudio.source.rmdSettings",
+          "when": "resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto",
+          "group": "navigation@12"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rstudio.panes.show",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.help.show",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.viewer.open",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.chrome.newFile",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.chrome.newProject",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.addins.run",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.newDocument",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.console.clearButton",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.console.interruptBusy",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.console.interruptIdle",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.notebook.runChunkAt",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.notebook.runAboveAt",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.notebook.clearOutput",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.notebook.clearAllOutput",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.notebook.collapseAllOutput",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.notebook.expandAllOutput",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.notebook.toggleOutput",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.notebook.chunkOptions",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.notebook.enableInline",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.notebook.visualMode",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.projectOptions",
+          "when": "rstudio.options.hasRproj"
+        },
+        {
+          "command": "rstudio.compilePdf",
+          "when": "resourceExtname =~ /^\\.[RrSs]nw$/"
+        },
+        {
+          "command": "rstudio.editor.showOutline",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.editor.hideOutline",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.editor.previewInWindow",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.previewInViewer",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.previewNone",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.toggleSourceOnSave",
+          "when": "editorLangId == r"
+        },
+        {
+          "command": "rstudio.editor.toggleKnitOnSave",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.toggleRenderOnSave",
+          "when": "editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.source",
+          "when": "editorLangId == r"
+        },
+        {
+          "command": "rstudio.editor.sourceWithEcho",
+          "when": "editorLangId == r"
+        },
+        {
+          "command": "rstudio.editor.sourceAsJob",
+          "when": "editorLangId == r"
+        },
+        {
+          "command": "rstudio.editor.knit",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.knitToHtml",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.knitToPdf",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.knitToWord",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.knitWithParameters",
+          "when": "editorLangId == rmd"
+        },
+        {
+          "command": "rstudio.editor.render",
+          "when": "editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runCurrentChunk",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runNextChunk",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runChunksAbove",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runChunksBelow",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runSetupChunk",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.restartRunAllChunks",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runAllChunks",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.toggleRunSetupChunkAutomatically",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertChunkR",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertChunkBash",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertChunkD3",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertChunkPython",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertChunkRcpp",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertChunkSQL",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertChunkStan",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.run",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.rerunPrevious",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runAll",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runFromBeginningToLine",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runFromLineToEnd",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runFunction",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.runSection",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.extractFunction",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.extractVariable",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.renameInScope",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.reflowComment",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.insertRoxygenSkeleton",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.reformatSelection",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.jumpTo",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.goToNextSection",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.goToPreviousSection",
+          "when": "editorLangId == r || editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.chunkOutputInline",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.editor.chunkOutputInConsole",
+          "when": "editorLangId == rmd || editorLangId == quarto"
+        },
+        {
+          "command": "rstudio.build.buildAll",
+          "when": "rstudio.build.type"
+        },
+        {
+          "command": "rstudio.build.installAndRestart",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.cleanAndInstall",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.installWithConfigureArgs",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.test",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.check",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.document",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.loadAll",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.buildSource",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.buildBinary",
+          "when": "rstudio.build.type == 'package'"
+        },
+        {
+          "command": "rstudio.build.clean",
+          "when": "rstudio.build.type"
+        },
+        {
+          "command": "rstudio.build.cleanAndRebuild",
+          "when": "rstudio.build.type"
+        },
+        {
+          "command": "rstudio.build.render",
+          "when": "rstudio.build.type == 'quarto' || rstudio.build.type == 'website'"
+        },
+        {
+          "command": "rstudio.build.preview",
+          "when": "rstudio.build.type == 'quarto'"
+        },
+        {
+          "command": "rstudio.build.configure",
+          "when": "rstudio.build.type"
+        },
+        {
+          "command": "rstudio.build.stop",
+          "when": "rstudio.build.type"
+        },
+        {
+          "command": "rstudio.build.clearOutput",
+          "when": "rstudio.build.type"
+        },
+        {
+          "command": "rstudio.files.goTo",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.files.currentDir",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "rstudio.session.sourceAsJob",
+          "when": "resourceLangId == r",
+          "group": "2_rstudio@9"
+        }
+      ],
+      "editor/title/run": [
+        {
+          "command": "rstudio.editor.source",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rstudio.editor.sourceWithEcho",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rstudio.editor.sourceAsJob",
+          "when": "resourceLangId == r || resourceScheme == untitled && editorLangId == r && !isWeb",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rstudio.editor.knit",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rstudio.editor.knitToHtml",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rstudio.editor.knitToPdf",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rstudio.editor.knitToWord",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd",
+          "group": "navigation@4"
+        },
+        {
+          "command": "rstudio.editor.knitWithParameters",
+          "when": "resourceLangId == rmd || resourceScheme == untitled && editorLangId == rmd",
+          "group": "navigation@5"
+        },
+        {
+          "command": "rstudio.editor.render",
+          "when": "resourceLangId == quarto || resourceScheme == untitled && editorLangId == quarto",
+          "group": "navigation@0"
+        }
+      ],
+      "rstudio.source.codeTools": [
+        {
+          "command": "rstudio.editor.extractFunction",
+          "group": "1_refactor@1"
+        },
+        {
+          "command": "rstudio.editor.extractVariable",
+          "group": "1_refactor@2"
+        },
+        {
+          "command": "rstudio.editor.renameInScope",
+          "group": "1_refactor@3"
+        },
+        {
+          "command": "rstudio.editor.reflowComment",
+          "group": "2_comment@1"
+        },
+        {
+          "command": "rstudio.editor.commentUncomment",
+          "group": "2_comment@2"
+        },
+        {
+          "command": "rstudio.editor.insertRoxygenSkeleton",
+          "group": "2_comment@3"
+        },
+        {
+          "command": "rstudio.editor.reindent",
+          "group": "3_format@1"
+        },
+        {
+          "command": "rstudio.editor.reformatSelection",
+          "group": "3_format@2"
+        },
+        {
+          "command": "rstudio.editor.reformatDocument",
+          "group": "3_format@3"
+        },
+        {
+          "command": "rstudio.editor.jumpTo",
+          "group": "4_nav@1"
+        },
+        {
+          "command": "rstudio.editor.goToFileFunction",
+          "group": "4_nav@2"
+        },
+        {
+          "command": "rstudio.editor.showDiagnostics",
+          "group": "5_diag@1"
+        }
+      ],
+      "rstudio.source.insertChunk": [
+        {
+          "command": "rstudio.editor.insertChunkR",
+          "group": "1_engines@1"
+        },
+        {
+          "command": "rstudio.editor.insertChunkBash",
+          "group": "1_engines@2"
+        },
+        {
+          "command": "rstudio.editor.insertChunkD3",
+          "group": "1_engines@3"
+        },
+        {
+          "command": "rstudio.editor.insertChunkPython",
+          "group": "1_engines@4"
+        },
+        {
+          "command": "rstudio.editor.insertChunkRcpp",
+          "group": "1_engines@5"
+        },
+        {
+          "command": "rstudio.editor.insertChunkSQL",
+          "group": "1_engines@6"
+        },
+        {
+          "command": "rstudio.editor.insertChunkStan",
+          "group": "1_engines@7"
+        }
+      ],
+      "rstudio.source.runMenu": [
+        {
+          "command": "rstudio.editor.run",
+          "group": "1_run@1"
+        },
+        {
+          "command": "rstudio.editor.runCurrentChunk",
+          "group": "1_run@2"
+        },
+        {
+          "command": "rstudio.editor.runNextChunk",
+          "group": "1_run@3"
+        },
+        {
+          "command": "rstudio.editor.rerunPrevious",
+          "group": "1_run@4"
+        },
+        {
+          "command": "rstudio.editor.toggleRunSetupChunkAutomatically",
+          "group": "2_setup@1",
+          "toggled": "config.rstudio.rmarkdown.runSetupChunkAutomatically"
+        },
+        {
+          "command": "rstudio.editor.runChunksAbove",
+          "group": "3_chunks@1"
+        },
+        {
+          "command": "rstudio.editor.runChunksBelow",
+          "group": "3_chunks@2"
+        },
+        {
+          "command": "rstudio.editor.restartRunAllChunks",
+          "group": "4_all@1"
+        },
+        {
+          "command": "rstudio.editor.runAll",
+          "group": "4_all@2"
+        }
+      ],
+      "rstudio.source.rmdSettings": [
+        {
+          "command": "rstudio.editor.previewInWindow",
+          "group": "1_preview@1",
+          "toggled": "config.rstudio.rmarkdown.previewIn == 'window'"
+        },
+        {
+          "command": "rstudio.editor.previewInViewer",
+          "group": "1_preview@2",
+          "toggled": "config.rstudio.rmarkdown.previewIn == 'viewer'"
+        },
+        {
+          "command": "rstudio.editor.previewNone",
+          "group": "1_preview@3",
+          "toggled": "config.rstudio.rmarkdown.previewIn == 'none'"
+        },
+        {
+          "command": "rstudio.editor.chunkOutputInline",
+          "group": "2_output@1",
+          "toggled": "rstudio.notebook.inline"
+        },
+        {
+          "command": "rstudio.editor.chunkOutputInConsole",
+          "group": "2_output@2",
+          "toggled": "!rstudio.notebook.inline"
+        },
+        {
+          "command": "rstudio.notebook.expandAllOutput",
+          "group": "3_out@1"
+        },
+        {
+          "command": "rstudio.notebook.collapseAllOutput",
+          "group": "3_out@2"
+        },
+        {
+          "command": "rstudio.notebook.clearOutput",
+          "group": "3_out@3"
+        },
+        {
+          "command": "rstudio.notebook.clearAllOutput",
+          "group": "3_out@4"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "rstudio.shortcutsHelp",
+        "key": "alt+shift+k",
+        "mac": "alt+shift+k"
+      },
+      {
+        "command": "rstudio.session.interrupt",
+        "key": "escape",
+        "when": "terminalFocus && rstudio.rConsoleActive && !terminalFindVisible && !terminalSuggestWidgetVisible"
+      },
+      {
+        "command": "rstudio.session.chooseDirectory",
+        "key": "ctrl+shift+h"
+      },
+      {
+        "command": "rstudio.session.newTerminal",
+        "key": "alt+shift+r"
+      },
+      {
+        "command": "rstudio.console.focus",
+        "key": "ctrl+2"
+      },
+      {
+        "key": "cmd+alt+shift+p",
+        "command": "rstudio.profile.selectedLines",
+        "when": "editorTextFocus && editorLangId == 'r' && editorHasSelection"
+      },
+      {
+        "key": "ctrl+shift+f4",
+        "mac": "cmd+shift+f4",
+        "command": "rstudio.notebook.visualMode",
+        "when": "resourceScheme != untitled && editorLangId == rmd"
+      },
+      {
+        "command": "rstudio.globalOptions",
+        "key": "cmd+,",
+        "mac": "cmd+,",
+        "win": "ctrl+,",
+        "linux": "ctrl+,"
+      },
+      {
+        "command": "rstudio.compilePdf",
+        "key": "cmd+shift+k",
+        "mac": "cmd+shift+k",
+        "win": "ctrl+shift+k",
+        "linux": "ctrl+shift+k",
+        "when": "editorTextFocus && resourceExtname =~ /^\\.[RrSs]nw$/"
+      },
+      {
+        "key": "cmd+enter",
+        "command": "rstudio.editor.run",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+p",
+        "command": "rstudio.editor.rerunPrevious",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+shift+enter",
+        "command": "rstudio.editor.sourceWithEcho",
+        "when": "editorTextFocus && editorLangId == 'r'"
+      },
+      {
+        "key": "cmd+shift+enter",
+        "command": "rstudio.editor.runCurrentChunk",
+        "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+shift+s",
+        "command": "rstudio.editor.source",
+        "when": "editorTextFocus && editorLangId == 'r'"
+      },
+      {
+        "key": "cmd+alt+r",
+        "command": "rstudio.editor.runAll",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+b",
+        "command": "rstudio.editor.runFromBeginningToLine",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+e",
+        "command": "rstudio.editor.runFromLineToEnd",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+f",
+        "command": "rstudio.editor.runFunction",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+t",
+        "command": "rstudio.editor.runSection",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+c",
+        "command": "rstudio.editor.runCurrentChunk",
+        "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+n",
+        "command": "rstudio.editor.runNextChunk",
+        "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+alt+shift+p",
+        "command": "rstudio.editor.runChunksAbove",
+        "when": "editorTextFocus && (editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "cmd+shift+k",
+        "command": "rstudio.editor.knit",
+        "when": "editorTextFocus && editorLangId == 'rmd'"
+      },
+      {
+        "key": "ctrl+shift+/",
+        "command": "rstudio.editor.reflowComment",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+alt+shift+r",
+        "command": "rstudio.editor.insertRoxygenSkeleton",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+alt+x",
+        "command": "rstudio.editor.extractFunction",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+alt+v",
+        "command": "rstudio.editor.extractVariable",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+alt+shift+m",
+        "command": "rstudio.editor.renameInScope",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+shift+c",
+        "command": "rstudio.editor.commentUncomment",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+i",
+        "command": "rstudio.editor.reindent",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+shift+a",
+        "command": "rstudio.editor.reformatSelection",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !editorReadonly"
+      },
+      {
+        "key": "cmd+alt+shift+j",
+        "command": "rstudio.editor.jumpTo",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto')"
+      },
+      {
+        "key": "ctrl+.",
+        "command": "rstudio.editor.goToFileFunction"
+      },
+      {
+        "key": "cmd+shift+o",
+        "command": "rstudio.editor.showOutline",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') && !view.outline.visible"
+      },
+      {
+        "key": "cmd+shift+o",
+        "command": "rstudio.editor.hideOutline",
+        "when": "(editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd' || editorLangId == 'quarto') || focusedView == outline) && view.outline.visible"
+      },
+      {
+        "key": "cmd+pagedown",
+        "command": "rstudio.editor.goToNextSection",
+        "when": "editorTextFocus && editorLangId == 'r'"
+      },
+      {
+        "key": "cmd+pageup",
+        "command": "rstudio.editor.goToPreviousSection",
+        "when": "editorTextFocus && editorLangId == 'r'"
+      },
+      {
+        "command": "rstudio.build.buildAll",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "rstudio.build.type"
+      },
+      {
+        "command": "rstudio.build.check",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.test",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.loadAll",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "command": "rstudio.build.document",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "rstudio.build.type == 'package'"
+      },
+      {
+        "key": "ctrl+alt+d",
+        "mac": "ctrl+alt+d",
+        "command": "rstudio.git.diffActive"
+      },
+      {
+        "key": "ctrl+alt+m",
+        "mac": "ctrl+alt+m",
+        "command": "rstudio.git.commit"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "rstudio.source.codeTools",
+        "label": "Code Tools",
+        "icon": {
+          "light": "media/source/wand.svg",
+          "dark": "media/source/wand.svg"
+        }
+      },
+      {
+        "id": "rstudio.source.insertChunk",
+        "label": "Insert a New Code Chunk",
+        "icon": {
+          "light": "media/source/insert-chunk.svg",
+          "dark": "media/source/insert-chunk.svg"
+        }
+      },
+      {
+        "id": "rstudio.source.runMenu",
+        "label": "Run",
+        "icon": {
+          "light": "media/source/run.svg",
+          "dark": "media/source/run.svg"
+        }
+      },
+      {
+        "id": "rstudio.source.rmdSettings",
+        "label": "R Markdown Settings",
+        "icon": "$(gear)"
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "enabledApiProposals": [
+    "editorInsets"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flol3622/vscode-rstudio.git"
+  }
+}

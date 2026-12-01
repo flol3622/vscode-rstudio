@@ -1,0 +1,90 @@
+{
+  "contributes": {
+    "commands": [
+      { "command": "rstudio.globalOptions", "title": "Global Options…", "category": "RStudio" },
+      { "command": "rstudio.projectOptions", "title": "Project Options…", "category": "RStudio" },
+      { "command": "rstudio.toolsMenu", "title": "Tools Menu…", "category": "RStudio" },
+      { "command": "rstudio.compilePdf", "title": "Compile PDF", "category": "RStudio", "icon": "$(file-pdf)" }
+    ],
+    "keybindings": [
+      { "command": "rstudio.globalOptions", "key": "cmd+,", "mac": "cmd+,", "win": "ctrl+,", "linux": "ctrl+," },
+      { "command": "rstudio.compilePdf", "key": "cmd+shift+k", "mac": "cmd+shift+k", "win": "ctrl+shift+k", "linux": "ctrl+shift+k", "when": "editorTextFocus && resourceExtname =~ /^\\.[RrSs]nw$/" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "rstudio.projectOptions", "when": "rstudio.options.hasRproj" },
+        { "command": "rstudio.compilePdf", "when": "resourceExtname =~ /^\\.[RrSs]nw$/" }
+      ],
+      "editor/title": [
+        { "command": "rstudio.compilePdf", "when": "resourceExtname =~ /^\\.[RrSs]nw$/", "group": "navigation@3" }
+      ]
+    },
+    "configuration": {
+      "properties": {
+        "rstudio.general.defaultWorkingDirectory": {
+          "type": "string",
+          "default": "~",
+          "description": "Working directory of new R sessions when no folder is open in the window (RStudio: Global Options > General > Default working directory (when not in a project))."
+        },
+        "rstudio.general.alwaysSaveHistory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the R console history (.Rhistory in the starting directory, or R_HISTFILE) when R exits, even when the workspace is not saved (RStudio: Always save history). A project's .Rproj AlwaysSaveHistory: Yes/No overrides it."
+        },
+        "rstudio.help.fontSize": {
+          "type": "number",
+          "default": 10,
+          "minimum": 6,
+          "maximum": 36,
+          "description": "Font size of the Help pane, in points (1 pt = 4/3 px) (RStudio: Global Options > Appearance > Help panel font size)."
+        },
+        "rstudio.packages.cranMirror": {
+          "type": "string",
+          "default": "",
+          "description": "Primary CRAN repository URL set as options(repos = c(CRAN = ...)) in new R sessions. Empty: keep R's own setting (Rprofile)."
+        },
+        "rstudio.packages.secureDownload": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use secure download method for HTTP: libcurl downloads and an https:// CRAN repository."
+        },
+        "rstudio.rmarkdown.showOutline": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the document outline when an R Markdown or Quarto document is opened."
+        },
+        "rstudio.rmarkdown.previewIn": {
+          "type": "string",
+          "enum": ["window", "viewer", "none"],
+          "enumDescriptions": ["Open the rendered document in a window (browser).", "Show it in the Viewer pane.", "Do not preview."],
+          "default": "window",
+          "description": "Where the output of Knit / Render is previewed (RStudio: Global Options > R Markdown > Show output preview in)."
+        },
+        "rstudio.python.interpreter": {
+          "type": "string",
+          "default": "",
+          "description": "Python interpreter used by reticulate in new R sessions (RETICULATE_PYTHON, unless already set). Empty: reticulate chooses."
+        },
+        "rstudio.sweave.weaveRnwUsing": {
+          "type": "string",
+          "enum": ["Sweave", "knitr"],
+          "default": "Sweave",
+          "description": "Weave Rnw files using Sweave or knitr (Compile PDF). The project's .Rproj RnwWeave overrides it."
+        },
+        "rstudio.sweave.latexProgram": {
+          "type": "string",
+          "enum": ["pdflatex", "xelatex", "lualatex"],
+          "default": "pdflatex",
+          "description": "Typeset LaTeX into PDF using this program (Compile PDF). The project's .Rproj LaTeX overrides it."
+        },
+        "rstudio.sweave.pdfPreview": {
+          "type": "string",
+          "enum": ["vscode", "system", "none"],
+          "enumDescriptions": ["In an editor tab beside the source (needs a PDF viewer extension; otherwise the system viewer).", "In the system PDF viewer.", "No preview."],
+          "default": "vscode",
+          "description": "Preview the PDF after Compile PDF."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "contributes": {
+    "commands": [
+      {
+        "command": "rstudio.menu",
+        "title": "Menu (File, Edit, Code, View, Plots, Session, Build, Debug, Profile, Tools, Help)",
+        "category": "RStudio",
+        "icon": "$(menu)"
+      },
+      {
+        "command": "rstudio.addins",
+        "title": "Addins",
+        "category": "RStudio",
+        "icon": "$(extensions)"
+      },
+      {
+        "command": "rstudio.addins.browse",
+        "title": "Browse Addins…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.addins.run",
+        "title": "Run Addin (package, binding)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.shortcutsHelp",
+        "title": "Keyboard Shortcut Quick Reference",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.newDocument",
+        "title": "New File of a Type (R Script, R Markdown, Quarto, Text…)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.chrome.newFile",
+        "title": "New File (toolbar)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.chrome.newProject",
+        "title": "New Project (toolbar)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.rHelp",
+        "title": "R Help",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.cheatSheets",
+        "title": "Cheat Sheets",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.docs",
+        "title": "RStudio Docs",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.about",
+        "title": "About RStudio Mode",
+        "category": "RStudio"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "rstudio.chrome.newFile",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.chrome.newProject",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.addins.run",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.newDocument",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "rstudio.shortcutsHelp",
+        "key": "alt+shift+k",
+        "mac": "alt+shift+k"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "contributes": {
+    "commands": [
+      { "command": "rstudio.files.goTo", "title": "Files: Go To Directory", "category": "RStudio" },
+      { "command": "rstudio.files.currentDir", "title": "Files: Current Directory", "category": "RStudio" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "rstudio.files.goTo", "when": "false" },
+        { "command": "rstudio.files.currentDir", "when": "false" }
+      ]
+    }
+  }
+}

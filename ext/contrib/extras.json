@@ -1,0 +1,73 @@
+{
+  "contributes": {
+    "commands": [
+      {
+        "command": "rstudio.updatePackages",
+        "title": "Check for Package Updates\u2026",
+        "category": "Tools"
+      },
+      {
+        "command": "rstudio.debug.onError.message",
+        "title": "On Error: Message Only",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.debug.onError.inspector",
+        "title": "On Error: Error Inspector",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.debug.onError.break",
+        "title": "On Error: Break in Code",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.debug.debugonce",
+        "title": "Debug Function (debugonce)\u2026",
+        "category": "Debug"
+      },
+      {
+        "command": "rstudio.profile.start",
+        "title": "Start Profiling",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.stop",
+        "title": "Stop Profiling",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.toggle",
+        "title": "Start/Stop Profiling",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.selectedLines",
+        "title": "Profile Selected Line(s)",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.profile.open",
+        "title": "Open Profile\u2026",
+        "category": "Profile"
+      },
+      {
+        "command": "rstudio.openFromUrl",
+        "title": "Open File from Web URL\u2026",
+        "category": "File"
+      },
+      {
+        "command": "rstudio.session.new",
+        "title": "New Session",
+        "category": "Session"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "cmd+alt+shift+p",
+        "command": "rstudio.profile.selectedLines",
+        "when": "editorTextFocus && editorLangId == 'r' && editorHasSelection"
+      }
+    ]
+  }
+}

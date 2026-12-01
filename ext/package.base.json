@@ -1,0 +1,376 @@
+{
+  "name": "rstudio-mode",
+  "displayName": "RStudio Mode",
+  "description": "RStudio-style commands, theme, layout and right-hand panes (Environment, History, Files, Plots, Packages, Help, Viewer) for VS Code.",
+  "version": "0.5.1",
+  "publisher": "local",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:r",
+    "onLanguage:rmd",
+    "onLanguage:quarto"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "RStudio Textmate",
+        "uiTheme": "vs",
+        "path": "./themes/rstudio-textmate-color-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rstudio.insertAssign",
+        "title": "Insert Assignment Operator (<-)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.insertPipe",
+        "title": "Insert Pipe Operator",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.insertSection",
+        "title": "Insert Section",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.insertChunk",
+        "title": "Insert Code Chunk",
+        "category": "RStudio",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rstudio.restartR",
+        "title": "Restart R",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.focusConsole",
+        "title": "Move Focus to Console",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.focusSource",
+        "title": "Move Focus to Source",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.clearConsole",
+        "title": "Clear Console",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.runFromStart",
+        "title": "Run From Start to Current Line",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.runToEnd",
+        "title": "Run From Current Line to End",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.resetLayout",
+        "title": "Reset Layout (4 panes)",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.plots.prev",
+        "title": "Previous Plot",
+        "category": "RStudio",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "rstudio.plots.next",
+        "title": "Next Plot",
+        "category": "RStudio",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "rstudio.plots.zoom",
+        "title": "Zoom Plot",
+        "category": "RStudio",
+        "icon": "$(zoom-in)"
+      },
+      {
+        "command": "rstudio.plots.export",
+        "title": "Export Plot...",
+        "category": "RStudio",
+        "icon": "$(export)"
+      },
+      {
+        "command": "rstudio.plots.remove",
+        "title": "Remove Plot",
+        "category": "RStudio",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "rstudio.plots.clearAll",
+        "title": "Clear All Plots",
+        "category": "RStudio",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "rstudio.projectMenu",
+        "title": "Project Menu",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.panes.show",
+        "title": "Show Pane Tab",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.environment",
+        "title": "Show Environment",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.history",
+        "title": "Show History",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.files",
+        "title": "Show Files",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.plots",
+        "title": "Show Plots",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.packages",
+        "title": "Show Packages",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.help",
+        "title": "Show Help",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.show.viewer",
+        "title": "Show Viewer",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.search",
+        "title": "Search R Help…",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.atCursor",
+        "title": "Help on the Word Under the Cursor",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.back",
+        "title": "Help: Back",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.forward",
+        "title": "Help: Forward",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.help.show",
+        "title": "Show Help Page",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.viewer.open",
+        "title": "Open in Viewer",
+        "category": "RStudio"
+      },
+      {
+        "command": "rstudio.environment.refresh",
+        "title": "Refresh Environment",
+        "category": "RStudio"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "rstudioPanes",
+          "title": "RStudio",
+          "icon": "images/rstudio.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "rstudioConsole",
+          "title": "Console",
+          "icon": "images/console.svg"
+        }
+      ],
+      "activitybar": [
+        {
+          "id": "rstudioTools",
+          "title": "Tools",
+          "icon": "images/tools.svg"
+        }
+      ]
+    },
+    "views": {
+      "rstudioPanes": [
+        {
+          "type": "webview",
+          "id": "rstudio.panes",
+          "name": "RStudio"
+        }
+      ],
+      "rstudioConsole": [
+        {
+          "id": "rstudio.paneConsole",
+          "name": "Console",
+          "when": "false"
+        }
+      ],
+      "rstudioTools": [
+        {
+          "id": "rstudio.paneTools",
+          "name": "Tools",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RStudio Mode",
+      "properties": {
+        "rstudio.useNativePipe": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert the native pipe |> with 'RStudio: Insert Pipe Operator'. When false, insert the magrittr pipe %>%."
+        },
+        "rstudio.autoStartConsole": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start an R console (R extension terminal) at startup and when an R, R Markdown or Quarto file is opened, if none exists. Focus stays in the editor."
+        },
+        "rstudio.autoArrangeViews": {
+          "type": "boolean",
+          "default": true,
+          "description": "On first activation (and after an update of the layout), build RStudio's layout: the RStudio panes (Environment, History, Files, Plots, Packages, Help, Viewer) in the secondary side bar; the R console alone in the bottom panel; Problems, Output, Debug Console, Ports, Git, the R extension's Workspace and Help views in a hidden 'Tools' side bar. Use 'RStudio: Reset Layout' to redo it."
+        },
+        "rstudio.sectionWidth": {
+          "type": "integer",
+          "default": 75,
+          "minimum": 20,
+          "maximum": 200,
+          "description": "Total width of the section header line inserted by 'RStudio: Insert Section' (# Label ------). RStudio pads to about this width."
+        },
+        "rstudio.plots.autoReveal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Switch to the Plots tab (without taking focus) when a new plot is drawn."
+        },
+        "rstudio.renameConsole": {
+          "type": "boolean",
+          "default": true,
+          "description": "Rename the R console like RStudio's console header (R 4.6.2 · ~/demo/). The R extension finds its terminal by name, so this only applies when 'r.alwaysUseActiveTerminal' is true."
+        },
+        "rstudio.files.showHidden": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show hidden files (names starting with a dot) in the Files tab."
+        },
+        "rstudio.viewer.autoReveal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Switch to the Viewer tab when R shows an htmlwidget, a Shiny app or another local web page."
+        },
+        "rstudio.help.autoReveal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Switch to the Help tab when R shows a help page (?topic)."
+        },
+        "rstudio.panes.layout": {
+          "type": "object",
+          "default": {
+            "top": [
+              "environment",
+              "history",
+              "connections",
+              "build",
+              "git"
+            ],
+            "bottom": [
+              "files",
+              "plots",
+              "packages",
+              "help",
+              "viewer"
+            ]
+          },
+          "description": "Which tabs are in the top and bottom right-hand panes, in order Tabs listed in \"hidden\" are not shown. (RStudio: Tools > Global Options > Pane Layout). Tab ids: environment, history, connections, build, git, files, plots, packages, help, viewer.",
+          "properties": {
+            "top": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "bottom": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hidden": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "menus": {
+      "view/title": [],
+      "view/item/context": [],
+      "editor/title": [],
+      "commandPalette": [
+        {
+          "command": "rstudio.panes.show",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.help.show",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.viewer.open",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": []
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "enabledApiProposals": [
+    "editorInsets"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flol3622/vscode-rstudio.git"
+  }
+}

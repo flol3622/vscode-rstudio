@@ -1,0 +1,37 @@
+{
+  "contributes": {
+    "commands": [
+      { "command": "rstudio.git.commit", "title": "Commit…", "category": "Version Control" },
+      { "command": "rstudio.git.reviewChanges", "title": "Review Changes", "category": "Version Control" },
+      { "command": "rstudio.git.diffActive", "title": "Diff Active Source Document", "category": "Version Control" },
+      { "command": "rstudio.git.historyActive", "title": "Show History of Active Source Document", "category": "Version Control" },
+      { "command": "rstudio.git.revertActive", "title": "Revert Active Source Document…", "category": "Version Control" },
+      { "command": "rstudio.git.history", "title": "Show History", "category": "Version Control" },
+      { "command": "rstudio.git.pull", "title": "Pull Branches", "category": "Version Control" },
+      { "command": "rstudio.git.pullRebase", "title": "Pull with Rebase", "category": "Version Control" },
+      { "command": "rstudio.git.push", "title": "Push Branch", "category": "Version Control" },
+      { "command": "rstudio.git.newBranch", "title": "New Branch…", "category": "Version Control" },
+      { "command": "rstudio.git.shell", "title": "Shell…", "category": "Version Control" },
+      { "command": "rstudio.git.refresh", "title": "Refresh Git Status", "category": "Version Control" },
+      { "command": "rstudio.git.show", "title": "Show Git", "category": "Version Control" }
+    ],
+    "keybindings": [
+      { "key": "ctrl+alt+d", "mac": "ctrl+alt+d", "command": "rstudio.git.diffActive" },
+      { "key": "ctrl+alt+m", "mac": "ctrl+alt+m", "command": "rstudio.git.commit" }
+    ],
+    "configuration": {
+      "properties": {
+        "rstudio.git.reviewChangesWindow": {
+          "type": "string",
+          "enum": ["editor", "window"],
+          "enumDescriptions": [
+            "Open Review Changes as a tab in the editor area.",
+            "Open Review Changes in its own window, like RStudio."
+          ],
+          "default": "editor",
+          "description": "Where the Git \"Review Changes\" window opens."
+        }
+      }
+    }
+  }
+}

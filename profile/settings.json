@@ -1,0 +1,514 @@
+// RStudio-like VS Code profile: user settings (JSONC).
+// Defaults come from RStudio's user-prefs-schema.json (rstudio/rstudio, src/cpp/session/resources/schema).
+// Sections follow Tools > Global Options in RStudio.
+// Companion extension "local.rstudio-mode" (../ext) provides the commands, the theme and the pane layout.
+{
+  // ===========================================================================
+  // Appearance  (Global Options > Appearance)
+  // ===========================================================================
+  // Theme shipped by the companion extension (light, RStudio "Textmate (default)").
+  "workbench.colorTheme": "RStudio Textmate",
+  // Neutral icons: no file-type icon pack.
+  "workbench.iconTheme": "vs-minimal",
+  "workbench.productIconTheme": "Default",
+  // RStudio macOS default editor font is Monaco, 10 pt (font_size_points = 10, about 13 px).
+  // Falls back to Menlo / generic monospace.
+  "editor.fontFamily": "Monaco, Menlo, 'Courier New', monospace",
+  "editor.fontSize": 13,
+  "editor.fontLigatures": false,
+  "editor.fontWeight": "normal",
+  "editor.lineHeight": 0,
+  "editor.letterSpacing": 0,
+  // Native macOS font smoothing is what RStudio (Chromium) uses.
+  "workbench.fontAliasing": "default",
+  "window.zoomLevel": 0,
+
+  // ===========================================================================
+  // Code > Editing
+  // ===========================================================================
+  // num_spaces_for_tab = 2, use_spaces_for_tab = true, auto_detect_indentation = false
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.indentSize": "tabSize",
+  "editor.autoIndent": "full",
+  // insert_matching = true (auto-pair brackets and quotes)
+  "editor.autoClosingBrackets": "always",
+  "editor.autoClosingQuotes": "always",
+  "editor.autoClosingDelete": "always",
+  "editor.autoClosingOvertype": "always",
+  "editor.autoSurround": "languageDefined",
+  // reindent_on_paste = true (RStudio re-indents pasted code; VS Code needs this to do the same)
+  "editor.formatOnPaste": false,
+  "editor.formatOnType": false,
+  "editor.formatOnSave": false,
+  // tab_key_move_focus = false
+  "editor.tabFocusMode": false,
+  // enable_snippets = true; snippets are expanded with Tab (RStudio: Shift+Tab); tab_multiline_completion = false
+  "editor.tabCompletion": "on",
+  "editor.snippetSuggestions": "inline",
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  // show_margin = true, margin_column = 80
+  "editor.rulers": [80],
+  // soft_wrap_r_files = false (RStudio default: no soft wrap)
+  "editor.wordWrap": "off",
+  // Highlight selected line: highlight_selected_line = false.
+  "editor.renderLineHighlight": "none",
+  // highlight_selected_word = true
+  "editor.selectionHighlight": true,
+  "editor.occurrencesHighlight": "singleFile",
+  // show_line_numbers = true
+  "editor.lineNumbers": "on",
+  "editor.lineNumbersMinChars": 3,
+  // show_invisibles = false
+  "editor.renderWhitespace": "none",
+  "editor.renderControlCharacters": false,
+  // indent_guides = "none", rainbow_parentheses = false
+  "editor.guides.indentation": false,
+  "editor.guides.highlightActiveIndentation": false,
+  "editor.guides.bracketPairs": false,
+  "editor.bracketPairColorization.enabled": false,
+  "editor.matchBrackets": "always",
+  // RStudio has no minimap, no breadcrumbs, no sticky scroll, no glyph margin, no inlay hints.
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.glyphMargin": false,
+  "editor.inlayHints.enabled": "off",
+  "editor.lightbulb.enabled": "off",
+  "editor.overviewRulerBorder": false,
+  "editor.hideCursorInOverviewRuler": true,
+  "editor.scrollbar.verticalScrollbarSize": 14,
+  "editor.scrollbar.horizontalScrollbarSize": 14,
+  // scroll_past_end_of_document = false
+  "editor.scrollBeyondLastLine": false,
+  "editor.smoothScrolling": false,
+  // Cursor: RStudio uses a thin blinking bar (blinking_cursor = true)
+  "editor.cursorStyle": "line",
+  "editor.cursorWidth": 1,
+  "editor.cursorBlinking": "blink",
+  "editor.cursorSmoothCaretAnimation": "off",
+  // fold_style = "begin-and-end"; fold marks only on hover
+  "editor.folding": true,
+  "editor.showFoldingControls": "mouseover",
+  // RStudio has no copy-with-syntax-highlighting
+  "editor.copyWithSyntaxHighlighting": false,
+  "editor.dragAndDrop": true,
+  "editor.mouseWheelZoom": false,
+  "editor.multiCursorModifier": "ctrlCmd",
+  "editor.accessibilitySupport": "off",
+
+  // ===========================================================================
+  // Code > Completion  (code_completion = "always", delay 250 ms, 3 characters)
+  // ===========================================================================
+  // Not replicable: VS Code has no "minimum characters before completing" option (RStudio: 3).
+  // The 250 ms delay is replicated.
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "on"
+  },
+  "editor.quickSuggestionsDelay": 250,
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.acceptSuggestionOnCommitCharacter": false,
+  "editor.suggestSelection": "first",
+  "editor.suggest.preview": false,
+  "editor.suggest.showStatusBar": false,
+  "editor.suggest.showIcons": true,
+  "editor.suggest.insertMode": "replace",
+  // Plain (non-AI) completion, as in RStudio.
+  "editor.inlineSuggest.enabled": true,
+  // show_function_signature_tooltips = true
+  "editor.parameterHints.enabled": true,
+  "editor.parameterHints.cycle": false,
+  // show_help_tooltip_on_idle = false: RStudio has no mouse-hover docs. Kept on but delayed
+  // so that diagnostics (squiggles) still explain themselves.
+  "editor.hover.enabled": "on",
+  "editor.hover.delay": 1000,
+  "editor.hover.sticky": true,
+
+  // ===========================================================================
+  // Code > Saving / General
+  // ===========================================================================
+  // auto_save_on_blur = false and auto_save_on_idle = "backup" (RStudio keeps a hidden backup,
+  // it does not write the file): the VS Code equivalent is autoSave off + hot exit.
+  "files.autoSave": "off",
+  "files.hotExit": "onExit",
+  // strip_trailing_whitespace = false, ensure_source_ends_with_newline = false
+  "files.trimTrailingWhitespace": false,
+  "files.insertFinalNewline": false,
+  "files.trimFinalNewlines": false,
+  "editor.trimAutoWhitespace": false,
+  // default_encoding = "" (UTF-8), line_ending_conversion = "native" (LF on macOS)
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": false,
+  "files.eol": "\n",
+  // restore_source_document_cursor_position = true, restore_last_project = true
+  "workbench.editor.restoreViewState": true,
+  "window.restoreWindows": "all",
+  "window.restoreFullscreen": false,
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.welcomePage.walkthroughs.openOnInstall": false,
+  "window.confirmBeforeClose": "never",
+  // Rproj.user and friends: do not index or watch.
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.Rproj.user/**": true,
+    "**/renv/library/**": true
+  },
+  "search.exclude": {
+    "**/.Rproj.user": true,
+    "**/.Rhistory": true,
+    "**/renv/library": true
+  },
+  "files.associations": {
+    ".Rprofile": "r",
+    "*.Rprofile": "r",
+    ".Rprofile.site": "r",
+    "Rprofile.site": "r",
+    ".Renviron": "properties",
+    ".Renviron.site": "properties",
+    "Renviron.site": "properties",
+    "*.Rproj": "yaml"
+  },
+
+  // ===========================================================================
+  // Pane Layout  (Global Options > Pane Layout)
+  // RStudio: Source TL / Console BL / Environment+History TR / Files+Plots+Packages+Help+Viewer BR.
+  // VS Code equivalent: editor on the left, panel (R console) at the bottom under the editor only,
+  // secondary side bar on the right, full height, with tabs Environment / Files / Help
+  // (the views are moved there once by the rstudio-mode extension, command "RStudio: Reset Layout").
+  // ===========================================================================
+  "workbench.panel.defaultLocation": "bottom",
+  // "never": do not maximize the console panel on open.
+  "workbench.panel.opensMaximized": "never",
+  // Panel alignment is NOT a setting in VS Code, it is layout state. The default "center" already means
+  // "panel under the editor only, side bars at full height", which is the RStudio shape.
+  // rstudio.resetLayout runs workbench.action.alignPanelCenter to enforce it.
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+  "workbench.secondarySideBar.showLabels": true,
+  // "top" instead of "hidden": no vertical activity bar (RStudio has none), but the right column keeps
+  // its tab icons (RStudio | Claude Code) at the top. With "hidden", VS Code removes that switcher, so
+  // once Claude Code is opened there is no way to click back to the RStudio panes.
+  "workbench.sideBar.location": "left",
+  "workbench.activityBar.location": "top",
+  "workbench.panel.showLabels": true,
+  "workbench.layoutControl.enabled": false,
+  // The Command Center is RStudio's "Go to file/function" search box: a compact box in the title bar that opens
+  // quick open (Ctrl+.). Layout controls and the chat button stay off, so the title bar holds only the box.
+  "window.commandCenter": true,
+  "window.customTitleBarVisibility": "auto",
+  "window.titleBarStyle": "custom",
+  "window.density.editorTabHeight": "compact",
+  // The left end of the status bar carries the RStudio main toolbar and menu (☰) added by rstudio-mode.
+  "workbench.statusBar.visible": true,
+  "window.title": "${activeEditorShort}${separator}${rootName}",
+  "workbench.editor.openSideBySideDirection": "right",
+
+  // ---- Tabs: compact, RStudio-like document tabs ----
+  "workbench.editor.showTabs": "multiple",
+  "workbench.editor.tabSizing": "shrink",
+  "workbench.editor.tabActionLocation": "right",
+  "workbench.editor.wrapTabs": false,
+  // RStudio opens every file permanently (no preview/italic tabs).
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreviewFromQuickOpen": false,
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.decorations.badges": false,
+  "workbench.editor.decorations.colors": false,
+  "workbench.editor.labelFormat": "default",
+  "workbench.editor.editorActionsLocation": "default",
+  "workbench.tree.indent": 12,
+  "workbench.tree.renderIndentGuides": "none",
+  "workbench.list.smoothScrolling": false,
+  "explorer.compactFolders": false,
+  "explorer.confirmDragAndDrop": true,
+  "explorer.fileNesting.enabled": false,
+  "outline.icons": false,
+  "problems.decorations.enabled": false,
+  "scm.diffDecorations": "none",
+
+  // ---- Built-in Copilot / Chat UI: off, Claude Code is the only assistant (all keys verified in VS Code 1.148) ----
+  // Master switch: hides the Chat view, the chat title-bar button, inline chat, Copilot status entry, etc.
+  "chat.disableAIFeatures": true,
+  // Agent-sessions bits of the title bar / views (belt and braces, harmless when the master switch is on).
+  // (The command-center chat button is gone through the master switch above.)
+  "chat.agentsControl.enabled": "hidden",
+  "chat.unifiedAgentsBar.enabled": false,
+  "chat.viewSessions.enabled": false,
+  "chat.agentSessionProjection.enabled": false,
+
+  // ===========================================================================
+  // Console  (Global Options > Console)
+  // RStudio console: same font as the editor, thin blinking cursor, 10000 lines kept.
+  // ===========================================================================
+  "terminal.integrated.fontFamily": "Monaco, Menlo, 'Courier New', monospace",
+  "terminal.integrated.fontSize": 13,
+  "terminal.integrated.lineHeight": 1.1,
+  "terminal.integrated.letterSpacing": 0,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorWidth": 1,
+  // console_max_lines = 10000
+  "terminal.integrated.scrollback": 10000,
+  // No terminal tab list when there is a single terminal, no status-line decorations.
+  "terminal.integrated.tabs.enabled": true,
+  "terminal.integrated.tabs.hideCondition": "singleTerminal",
+  "terminal.integrated.tabs.showActiveTerminal": "never",
+  "terminal.integrated.tabs.showActions": "singleTerminal",
+  "terminal.integrated.tabs.location": "right",
+  "terminal.integrated.shellIntegration.enabled": false,
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.integrated.enableBell": false,
+  "terminal.integrated.minimumContrastRatio": 1,
+  "terminal.integrated.drawBoldTextInBrightColors": false,
+  "terminal.integrated.copyOnSelection": false,
+  "terminal.integrated.macOptionIsMeta": false,
+  "terminal.integrated.macOptionClickForcesSelection": false,
+  "terminal.integrated.smoothScrolling": false,
+  // An R session does not survive a window reload, do not try to revive terminals.
+  "terminal.integrated.enablePersistentSessions": false,
+  "terminal.integrated.persistentSessionReviveProcess": "never",
+  "terminal.integrated.defaultLocation": "view",
+  "terminal.integrated.showExitAlert": false,
+  // The R console is the "R Interactive" terminal created by the R extension (rstudio-mode creates it at
+  // startup; also Run selection, r.createRTerm, rstudio.restartR). Only that one is wired to the Plots,
+  // Workspace and View() panes (session watcher). "R (plain)" is a bare R for side jobs; zsh stays default.
+  // hideOnStartup: don't spawn a stray shell at startup; the R console opens the panel itself.
+  "terminal.integrated.hideOnStartup": "always",
+  "terminal.integrated.profiles.osx": {
+    "R (plain)": {
+      "path": "/opt/homebrew/bin/R",
+      "args": ["--no-save", "--no-restore"],
+      "icon": "graph",
+      "overrideName": true
+    },
+    "zsh": {
+      "path": "zsh",
+      "args": ["-l"]
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.automationProfile.osx": {
+    "path": "/bin/zsh",
+    "args": ["-l"]
+  },
+  // Keep VS Code shortcuts out of the way of R console editing (Ctrl+A/E/K/L/R are readline).
+  "terminal.integrated.allowChords": false,
+  "terminal.integrated.commandsToSkipShell": [
+    // Let RStudio pane shortcuts (Ctrl+1..9, Ctrl+Shift+0..9, Ctrl+L, Ctrl+.) work while the console has focus.
+    "rstudio.focusSource", "rstudio.focusConsole", "rstudio.clearConsole", "rstudio.resetLayout",
+    "rstudio.panes.show", "rstudio.plots.prev", "rstudio.plots.next", "rstudio.help.back", "rstudio.help.forward",
+    "rstudio.console.focus", "rstudio.session.chooseDirectory", "rstudio.session.newTerminal", "rstudio.session.interrupt",
+    "rstudio.session.restartClearOutput", "rstudio.restartR", "rstudio.shortcutsHelp", "rstudio.menu", "rstudio.globalOptions",
+    "rstudio.editor.goToFileFunction", "rstudio.build.buildAll", "rstudio.build.loadAll", "rstudio.build.check",
+    "rstudio.build.test", "rstudio.build.document", "rstudio.git.commit", "rstudio.git.diffActive",
+    "workbench.action.maximizeEditorHideSidebar", "runCommands", "workbench.action.quickOpen", "workbench.action.showAllEditors"
+  ],
+  "terminal.integrated.sendKeybindingsToShell": false,
+
+  // ===========================================================================
+  // R extension (REditorSupport.r 3.4.0), General + Console + Plots + R Markdown
+  // ===========================================================================
+  // Console: r.consolePath / r.executablePath replace the deprecated r.rterm.mac / r.rpath.mac.
+  "r.consolePath": "/opt/homebrew/bin/R",
+  "r.executablePath": "/opt/homebrew/bin/R",
+  // Workspace policy: RStudio defaults are "restore .RData: yes, save workspace on exit: ask".
+  // A terminal cannot ask at exit, and implicit restore/save is the usual source of surprises
+  // (RStudio itself advises against it), so: never save, never restore (R extension default).
+  // For "restore .RData" as in stock RStudio use ["--no-save"]; plain "--no-restore-data" keeps history.
+  "r.consoleArgs": ["--no-save", "--no-restore"],
+  "r.bracketedPaste": false,
+  // The session watcher powers Environment view, plots, View(), help, htmlwidgets.
+  "r.sessionWatcher": true,
+  "r.session.watchGlobalEnvironment": true,
+  "r.session.emulateRStudioAPI": true,
+  "r.session.data.pageSize": 500,
+  // false: code goes to the R extension's own terminal, not to whatever terminal is active.
+  "r.alwaysUseActiveTerminal": false,
+  // focus_console_after_exec = false: stay in the editor after running code (RStudio behaviour).
+  "r.source.focus": "editor",
+  "r.source.echo": false,
+  "r.source.encoding": "UTF-8",
+  "r.removeLeadingComments": false,
+  // Where R's viewers open (enum: Disable / Active / Beside / One..Nine):
+  //  - plot "Disable": plots are shown by the companion extension's own Plots pane in the side bar.
+  //  - browser / pageViewer / view "Active": View() and web pages open as a tab in the source pane, like RStudio.
+  //  - viewer / helpPanel "Two": Viewer and Help go to the second editor group (right column).
+  "r.session.viewers.viewColumn": {
+    "plot": "Disable",
+    "browser": "Active",
+    "viewer": "Two",
+    "pageViewer": "Active",
+    "view": "Active",
+    "helpPanel": "Two"
+  },
+  // httpgd is installed: interactive, resizable Plots pane with history (back/forward, export),
+  // like RStudio's Plots tab. Use "standard" if httpgd is ever removed.
+  "r.plot.backend": "httpgd",
+  "r.plot.defaults.plotPreviewLayout": "multirow",
+  "r.plot.defaults.fullWindowMode": false,
+  // Language server (languageserver is installed): completion, signature help, diagnostics, outline.
+  "r.lsp.enabled": true,
+  "r.lsp.diagnostics": true,
+  "r.lsp.promptToInstall": false,
+  // Help pane
+  "r.helpPanel.enableSyntaxHighlighting": true,
+  "r.helpPanel.enableHoverLinks": true,
+  // R Markdown: RStudio knits in the document directory, runs chunks via code lens ("Run Chunk").
+  "r.rmarkdown.knit.defaults.knitWorkingDirectory": "document directory",
+  "r.rmarkdown.knit.useBackgroundProcess": true,
+  "r.rmarkdown.knit.openOutputFile": false,
+  // Chunk toolbar: green triangles in the gutter by rstudio-mode (rstudio.rmarkdown.chunkToolbar), no CodeLens
+  "r.rmarkdown.enableCodeLens": false,
+  "r.rmarkdown.preview.autoRefresh": true,
+  "r.workspaceViewer.removeHiddenItems": false,
+  "r.workspaceViewer.clearPrompt": true,
+
+  // ===========================================================================
+  // Quarto (quarto.quarto 1.139.0)
+  // ===========================================================================
+  // RStudio: "Render on Save" is off by default; the preview opens beside the source, like the Viewer pane
+  // ("internal" = VS Code's built-in Simple Browser in a side editor group; "external" would use the web browser).
+  "quarto.render.renderOnSave": false,
+  "quarto.render.previewType": "internal",
+  "quarto.render.previewReveal": true,
+  "quarto.cells.hoverHelp.enabled": true,
+  "quarto.cells.signatureHelp.enabled": true,
+  "quarto.cells.diagnostics.enabled": true,
+  "quarto.cells.background.color": "default",
+  "quarto.symbols.showCodeCellsInOutline": true,
+
+  // ===========================================================================
+  // Formatter: Air (Posit.air-vscode). RStudio: code_formatter = "none", reformat_on_save = false.
+  // Air is available on demand (Format Document), never on save.
+  // ===========================================================================
+  "air.executableStrategy": "bundled",
+  "[r]": {
+    "editor.codeLens": false, // no "0 calls" lines above functions
+    "editor.defaultFormatter": "Posit.air-vscode",
+    "editor.formatOnSave": false,
+    "editor.tabSize": 2,
+    "editor.rulers": [80],
+    // RStudio does not suggest words from the document.
+    "editor.wordBasedSuggestions": "off",
+    "editor.wordWrap": "off"
+  },
+  "testing.automaticallyOpenTestResults": "neverOpen",
+  "testing.automaticallyOpenPeekView": "never",
+  "testing.gutterEnabled": true,
+  "[rmd]": {
+    "editor.codeLens": false,
+    "editor.glyphMargin": true,
+    "editor.wordBasedSuggestions": "off",
+    "editor.wordWrap": "off",
+    "editor.formatOnSave": false,
+    "editor.quickSuggestions": { "other": "on", "comments": "off", "strings": "on" }
+  },
+  "[quarto]": {
+    "editor.codeLens": false,
+    "editor.glyphMargin": true,
+    "editor.wordBasedSuggestions": "off",
+    "editor.wordWrap": "off",
+    "editor.formatOnSave": false,
+    "editor.quickSuggestions": { "other": "on", "comments": "off", "strings": "on" }
+  },
+  // soft_wrap_rmd_files = false; VS Code turns wrapping on for Markdown by default.
+  "[markdown]": {
+    "editor.wordWrap": "off",
+    "editor.quickSuggestions": { "other": "off", "comments": "off", "strings": "off" }
+  },
+
+  // ===========================================================================
+  // companion extension: local.rstudio-mode
+  // ===========================================================================
+  // Pipe inserted by the pipe command: true = |> (RStudio insert_native_pipe_operator = true), false = %>%
+  "rstudio.useNativePipe": true,
+  // Always have an R console available, like RStudio (focus stays in the editor).
+  "rstudio.autoStartConsole": true,
+  // Arrange the RStudio panes once: right side bar = Environment / History / Files / Plots / Packages / Help / Git,
+  // bottom panel = Console only.
+  "rstudio.autoArrangeViews": true,
+  // Keep the console named "R Interactive": renaming would require r.alwaysUseActiveTerminal = true,
+  // which sends Run to whatever terminal is active (e.g. a zsh shell). RStudio always runs code in R.
+  "rstudio.renameConsole": false,
+  // Show the Plots pane when a new plot is drawn (without moving focus out of the editor).
+  "rstudio.plots.autoReveal": true,
+  // Total width of "# Label ----" section lines (Cmd+Shift+R).
+  "rstudio.sectionWidth": 75,
+
+  // ===========================================================================
+  // Shiny (posit.shiny): RStudio's "Run App" button
+  // ===========================================================================
+  // RStudio shows the running app in the Viewer pane (or a window). "simple browser" = built-in preview in a
+  // side editor group, the closest match. (The extension has no R-path setting: it uses the R on PATH.)
+  "shiny.previewType": "simple browser",
+  // RStudio runs an app with the working directory set to the app's folder.
+  "shiny.runFrom": "appDirectory",
+  // RStudio does not call shiny::devmode().
+  "shiny.r.devmode": false,
+  "shiny.r.port": 0,
+
+  // ===========================================================================
+  // Spell checker (streetsidesoftware.code-spell-checker): RStudio's real-time spellcheck
+  // RStudio checks prose (R Markdown / Quarto / Markdown text) and R comments, nothing else.
+  // ===========================================================================
+  "cSpell.enabled": true,
+  "cSpell.language": "en",
+  // Only these file types; everything else is off.
+  "cSpell.enabledFileTypes": {
+    "*": false,
+    "markdown": true,
+    "rmd": true,
+    "quarto": true,
+    "r": true
+  },
+  "cSpell.checkOnlyEnabledFileTypes": true,
+  // Quiet: squiggles only, no entries in the Problems view, no status-bar item, no compound-word hacks.
+  "cSpell.diagnosticLevel": "Hint",
+  "cSpell.showStatus": false,
+  "cSpell.allowCompoundWords": false,
+  "cSpell.showSuggestionsLinkInEditorContextMenu": true,
+  "cSpell.patterns": [
+    // R comment: "#" at line start or after whitespace, up to end of line ("# in a string" is not matched).
+    { "name": "RComment", "pattern": "/(^|\\s)#.*$/gm" },
+    // roxygen tags and code-ish tokens in comments: @param x, `code`
+    { "name": "RoxygenTag", "pattern": "/@\\w+/g" },
+    { "name": "InlineCode", "pattern": "/`[^`\\n]*`/g" },
+    // Fenced code chunks (```{r} ... ```) and the YAML header of Rmd / Quarto files.
+    { "name": "FencedChunk", "pattern": "/^[ \\t]*```[\\s\\S]*?^[ \\t]*```/gm" },
+    { "name": "YamlHeader", "pattern": "/^---\\n[\\s\\S]*?\\n---$/m" },
+    { "name": "UrlLike", "pattern": "/https?:\\/\\/\\S+/g" }
+  ],
+  "cSpell.languageSettings": [
+    // R: check comments only (everything outside an RComment match is skipped).
+    {
+      "languageId": "r",
+      "includeRegExpList": ["RComment"],
+      "ignoreRegExpList": ["RoxygenTag", "InlineCode", "UrlLike"]
+    },
+    // Rmd / Quarto / Markdown: prose only, skip code chunks, inline code, YAML header and URLs.
+    {
+      "languageId": "rmd,quarto,markdown",
+      "ignoreRegExpList": ["FencedChunk", "InlineCode", "YamlHeader", "UrlLike"]
+    }
+  ],
+
+  // ===========================================================================
+  // Claude Code (anthropic.claude-code): the only AI assistant in this profile
+  // ===========================================================================
+  // Opens as a tab in the right-hand secondary side bar next to the RStudio panes (default is the bottom panel,
+  // where the R console lives). All other claudeCode.* settings stay at their defaults.
+  "claudeCode.preferredLocation": "sidebar",
+
+  // ===========================================================================
+  // Misc
+  // ===========================================================================
+  "extensions.ignoreRecommendations": true,
+  "update.showReleaseNotes": false,
+  "claudeCode.hideOnboarding": true,
+  "accessibility.signals.terminalBell": { "sound": "off" },
+  "terminal.integrated.enableVisualBell": false
+}

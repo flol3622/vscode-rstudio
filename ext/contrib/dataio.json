@@ -1,0 +1,8 @@
+{
+  "contributes": {
+    "commands": [
+      { "command": "rstudio.importDataset", "title": "Import Dataset (kind: base, readr, excel, spss, sas, stata)", "category": "RStudio" },
+      { "command": "rstudio.exportPlot", "title": "Export Plot (Save as Image, Save as PDF, Copy to Clipboard)", "category": "RStudio" }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+**/*.vsix
+test/**
+media/TABS.md
+contrib/**
+tools/**
+package.base.json
+*.md
+!README.md

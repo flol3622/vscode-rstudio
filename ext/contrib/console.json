@@ -1,0 +1,186 @@
+{
+  "contributes": {
+    "commands": [
+      {
+        "command": "rstudio.session.interrupt",
+        "title": "Interrupt R",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.terminate",
+        "title": "Terminate R…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.restartClearOutput",
+        "title": "Restart R and Clear Output",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.restartRunAllChunks",
+        "title": "Restart R and Run All Chunks",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.setWdToSource",
+        "title": "Set Working Directory: To Source File Location",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.setWdToFilesPane",
+        "title": "Set Working Directory: To Files Pane Location",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.chooseDirectory",
+        "title": "Set Working Directory: Choose Directory…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.loadWorkspace",
+        "title": "Load Workspace…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.saveWorkspaceAs",
+        "title": "Save Workspace As…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.clearWorkspace",
+        "title": "Clear Workspace…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.quit",
+        "title": "Quit Session…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.newTerminal",
+        "title": "Open New Terminal",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.sourceAsJob",
+        "title": "Source as Background Job…",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.showJobs",
+        "title": "Show Background Jobs",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.session.stopAllJobs",
+        "title": "Stop All Background Jobs",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.console.focus",
+        "title": "Move Focus to Console (scroll to bottom)",
+        "category": "Session"
+      },
+      {
+        "command": "rstudio.console.clearButton",
+        "title": "Clear Console",
+        "category": "Session",
+        "icon": {
+          "light": "media/console/broom.svg",
+          "dark": "media/console/broom.svg"
+        }
+      },
+      {
+        "command": "rstudio.console.interruptBusy",
+        "title": "Interrupt R",
+        "category": "Session",
+        "icon": {
+          "light": "media/console/interrupt.svg",
+          "dark": "media/console/interrupt.svg"
+        }
+      },
+      {
+        "command": "rstudio.console.interruptIdle",
+        "title": "Interrupt R",
+        "category": "Session",
+        "icon": {
+          "light": "media/console/interrupt-idle.svg",
+          "dark": "media/console/interrupt-idle.svg"
+        }
+      },
+      {
+        "command": "rstudio.console.workingDirectoryMenu",
+        "title": "R Working Directory…",
+        "category": "Session"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "rstudio.console.interruptBusy",
+          "when": "view == terminal && rstudio.rConsoleActive && rstudio.rBusy",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rstudio.console.interruptIdle",
+          "when": "view == terminal && rstudio.rConsoleActive && !rstudio.rBusy",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rstudio.console.clearButton",
+          "when": "view == terminal && rstudio.rConsoleActive",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rstudio.console.clearButton",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.console.interruptBusy",
+          "when": "false"
+        },
+        {
+          "command": "rstudio.console.interruptIdle",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "rstudio.session.sourceAsJob",
+          "when": "resourceLangId == r",
+          "group": "2_rstudio@9"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "rstudio.session.interrupt",
+        "key": "escape",
+        "when": "terminalFocus && rstudio.rConsoleActive && !terminalFindVisible && !terminalSuggestWidgetVisible"
+      },
+      {
+        "command": "rstudio.session.chooseDirectory",
+        "key": "ctrl+shift+h"
+      },
+      {
+        "command": "rstudio.session.newTerminal",
+        "key": "alt+shift+r"
+      },
+      {
+        "command": "rstudio.console.focus",
+        "key": "ctrl+2"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "rstudio.console.autoRestart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restart the R console automatically when the R process ends (q(), crash) instead of showing 'R session ended' with a Start New Session button."
+        }
+      }
+    }
+  }
+}

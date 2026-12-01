@@ -1,0 +1,95 @@
+{
+  // RStudio built-in R snippets, converted from rstudio/rstudio src/gwt/acesupport/snippets/snippets/r.js
+  // (Ace "${1:x}" / "${0}" -> VS Code "${1:x}" / "$0"; 4-space indents -> tab so they follow editor settings).
+  // Prefix names are RStudio's: type the name, then Tab/Enter (set "editor.tabCompletion": "on" for Tab).
+
+  "lib":      { "prefix": "lib", "description": "RStudio snippet: library()", "body": ["library(${1:package})"] },
+  "req":      { "prefix": "req", "description": "RStudio snippet: require()", "body": ["require(${1:package})"] },
+  "src":      { "prefix": "src", "description": "RStudio snippet: source()", "body": ["source(\"${1:file.R}\")"] },
+  "ret":      { "prefix": "ret", "description": "RStudio snippet: return()", "body": ["return(${1:code})"] },
+  "mat":      { "prefix": "mat", "description": "RStudio snippet: matrix()", "body": ["matrix(${1:data}, nrow = ${2:rows}, ncol = ${3:cols})"] },
+
+  "sg": {
+    "prefix": "sg", "description": "RStudio snippet: setGeneric()",
+    "body": ["setGeneric(\"${1:generic}\", function(${2:x, ...}) {", "\tstandardGeneric(\"${1:generic}\")", "})"]
+  },
+  "sm": {
+    // Original reuses tab stop 2 for both the class and the function args; split into 2 and 3 here.
+    "prefix": "sm", "description": "RStudio snippet: setMethod()",
+    "body": ["setMethod(\"${1:generic}\", ${2:class}, function(${3:x, ...}) {", "\t$0", "})"]
+  },
+  "sc":       { "prefix": "sc", "description": "RStudio snippet: setClass()", "body": ["setClass(\"${1:Class}\", slots = c(${2:name = \"type\"}))"] },
+
+  "if": {
+    "prefix": "if", "description": "RStudio snippet: if",
+    "body": ["if (${1:condition}) {", "\t$0", "}"]
+  },
+  "el": {
+    "prefix": "el", "description": "RStudio snippet: else",
+    "body": ["else {", "\t$0", "}"]
+  },
+  "ei": {
+    "prefix": "ei", "description": "RStudio snippet: else if",
+    "body": ["else if (${1:condition}) {", "\t$0", "}"]
+  },
+  "fun": {
+    "prefix": "fun", "description": "RStudio snippet: function definition",
+    "body": ["${1:name} <- function(${2:variables}) {", "\t$0", "}"]
+  },
+  "for": {
+    "prefix": "for", "description": "RStudio snippet: for loop",
+    "body": ["for (${1:variable} in ${2:vector}) {", "\t$0", "}"]
+  },
+  "while": {
+    "prefix": "while", "description": "RStudio snippet: while loop",
+    "body": ["while (${1:condition}) {", "\t$0", "}"]
+  },
+  "switch": {
+    "prefix": "switch", "description": "RStudio snippet: switch",
+    "body": ["switch (${1:object},", "\t${2:case} = ${3:action}", ")"]
+  },
+
+  "apply":    { "prefix": "apply",  "description": "RStudio snippet: apply()",  "body": ["apply(${1:array}, ${2:margin}, ${3:...})"] },
+  "lapply":   { "prefix": "lapply", "description": "RStudio snippet: lapply()", "body": ["lapply(${1:list}, ${2:function})"] },
+  "sapply":   { "prefix": "sapply", "description": "RStudio snippet: sapply()", "body": ["sapply(${1:list}, ${2:function})"] },
+  "mapply":   { "prefix": "mapply", "description": "RStudio snippet: mapply()", "body": ["mapply(${1:function}, ${2:...})"] },
+  "tapply":   { "prefix": "tapply", "description": "RStudio snippet: tapply()", "body": ["tapply(${1:vector}, ${2:index}, ${3:function})"] },
+  "vapply":   { "prefix": "vapply", "description": "RStudio snippet: vapply()", "body": ["vapply(${1:list}, ${2:function}, FUN.VALUE = ${3:type}, ${4:...})"] },
+  "rapply":   { "prefix": "rapply", "description": "RStudio snippet: rapply()", "body": ["rapply(${1:list}, ${2:function})"] },
+
+  "ts": {
+    // Original evaluates R: `r paste("#", date(), "------------------------------\n")`.
+    // Reproduced with VS Code date variables ("# Mon Nov 30 14:22:11 2026 ----...").
+    "prefix": "ts", "description": "RStudio snippet: timestamp comment",
+    "body": ["# ${CURRENT_DAY_NAME_SHORT} ${CURRENT_MONTH_NAME_SHORT} ${CURRENT_DATE} ${CURRENT_HOUR}:${CURRENT_MINUTE}:${CURRENT_SECOND} ${CURRENT_YEAR} ------------------------------", ""]
+  },
+
+  "shinyapp": {
+    "prefix": "shinyapp", "description": "RStudio snippet: Shiny app skeleton",
+    "body": [
+      "library(shiny)", "",
+      "ui <- fluidPage(", "  $0", ")", "",
+      "server <- function(input, output, session) {", "  ", "}", "",
+      "shinyApp(ui, server)"
+    ]
+  },
+  "shinymod": {
+    "prefix": "shinymod", "description": "RStudio snippet: Shiny module skeleton",
+    "body": [
+      "${1:name}UI <- function(id) {",
+      "  ns <- NS(id)",
+      "  tagList(",
+      "    $0",
+      "  )",
+      "}", "",
+      "${1:name}Server <- function(id) {",
+      "  moduleServer(",
+      "    id,",
+      "    function(input, output, session) {",
+      "      ",
+      "    }",
+      "  )",
+      "}"
+    ]
+  }
+}

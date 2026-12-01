@@ -1,0 +1,27 @@
+---
+title: "Palmer penguins"
+output: html_notebook
+---
+
+```{r setup, include=FALSE}
+library(ggplot2)
+knitr::opts_chunk$set(fig.width = 7, fig.height = 3.2)
+birds <- na.omit(penguins)
+```
+
+## Three species, three islands
+
+```{r overview}
+table(birds$species, birds$island)
+birds[, 1:7]
+ggplot(birds, aes(flipper_len, body_mass, colour = species)) +
+  geom_point(alpha = 0.8) +
+  theme_minimal(base_size = 12)
+```
+
+The same data, from Python:
+
+```{python}
+d = r.birds
+d.groupby("species", observed=True)["body_mass"].mean().round(0)
+```

@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+*.vsix
+demo/*.html
+demo/.quarto/
+demo/*_files/
+RStudio.code-profile

@@ -1,0 +1,194 @@
+---
+title: "R Notebook Demo"
+subtitle: "Exploring built-in datasets with ggplot2"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: show
+    code-tools: true
+    fig-width: 8
+    fig-height: 4.8
+    fig-dpi: 150
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+Run each chunk with **Ctrl/Cmd + Enter** (R extension), or preview the whole
+notebook with **Quarto: Preview** (Ctrl/Cmd + Shift + K).
+
+## Setup
+
+```{r setup}
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(scales)
+
+# Colour-blind-safe palette (Okabe–Ito)
+pal <- c("#0072B2", "#E69F00", "#009E73", "#CC79A7",
+         "#56B4E9", "#D55E00", "#F0E442", "#999999")
+
+# One clean theme for every plot
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(
+      plot.title       = element_text(face = "bold", size = 15),
+      plot.subtitle    = element_text(colour = "grey40"),
+      plot.caption     = element_text(colour = "grey55", size = 9),
+      panel.grid.minor = element_blank(),
+      legend.position  = "top",
+      legend.title     = element_blank()
+    )
+)
+```
+
+## 1. Fuel economy — `mpg`
+
+Highway mileage against engine size, by vehicle class, with a smooth trend.
+
+```{r mpg-scatter}
+ggplot(mpg, aes(displ, hwy)) +
+  geom_smooth(colour = "grey30", fill = "grey85", method = "loess") +
+  geom_point(aes(colour = drv), size = 2.4, alpha = 0.8) +
+  scale_colour_manual(
+    values = pal,
+    labels = c("4" = "4-wheel", f = "Front", r = "Rear")
+  ) +
+  labs(
+    title    = "Bigger engines burn more fuel",
+    subtitle = "Highway miles per gallon vs. engine displacement",
+    x = "Engine displacement (L)", y = "Highway MPG",
+    caption  = "Data: ggplot2::mpg"
+  )
+```
+
+```{r mpg-box, fig.height=5}
+mpg |>
+  mutate(class = reorder(class, hwy, median)) |>
+  ggplot(aes(hwy, class, fill = class)) +
+  geom_boxplot(width = 0.6, outlier.shape = NA, alpha = 0.85, show.legend = FALSE) +
+  geom_jitter(height = 0.15, size = 1, alpha = 0.35) +
+  scale_fill_manual(values = pal) +
+  labs(
+    title = "Compacts and subcompacts lead on efficiency",
+    x = "Highway MPG", y = NULL, caption = "Data: ggplot2::mpg"
+  )
+```
+
+## 2. Flower measurements — `iris`
+
+```{r iris-facets, fig.height=5.5}
+iris |>
+  pivot_longer(-Species, names_to = "measure", values_to = "cm") |>
+  mutate(measure = gsub("\\.", " ", measure)) |>
+  ggplot(aes(cm, fill = Species)) +
+  geom_density(alpha = 0.6, colour = NA) +
+  facet_wrap(~measure, scales = "free") +
+  scale_fill_manual(values = pal) +
+  labs(
+    title = "Petals separate the species; sepals overlap",
+    x = "Centimetres", y = "Density", caption = "Data: datasets::iris"
+  )
+```
+
+## 3. Diamonds — `diamonds`
+
+54,000 diamonds: a 2-D bin plot keeps it readable.
+
+```{r diamonds-hex}
+ggplot(diamonds, aes(carat, price)) +
+  geom_bin2d(bins = 70) +
+  scale_fill_viridis_c(option = "magma", trans = "log10", name = "Count") +
+  scale_y_log10(labels = label_dollar()) +
+  scale_x_log10() +
+  theme(legend.position = "right", legend.title = element_text()) +
+  labs(
+    title    = "Price grows with carat (log–log)",
+    subtitle = "Each tile counts diamonds in that size/price bin",
+    x = "Carat (log scale)", y = "Price (log scale)",
+    caption  = "Data: ggplot2::diamonds"
+  )
+```
+
+```{r diamonds-bar}
+diamonds |>
+  count(cut, clarity) |>
+  group_by(cut) |>
+  mutate(share = n / sum(n)) |>
+  ggplot(aes(share, cut, fill = clarity)) +
+  geom_col(width = 0.7) +
+  scale_x_continuous(labels = label_percent(), expand = c(0, 0)) +
+  scale_fill_brewer(palette = "BuPu") +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(
+    title = "Clarity mix within each cut",
+    x = "Share of diamonds", y = NULL, caption = "Data: ggplot2::diamonds"
+  )
+```
+
+## 4. US economy over time — `economics`
+
+```{r economics-line}
+economics |>
+  mutate(unemp_rate = unemploy / pop) |>
+  ggplot(aes(date, unemp_rate)) +
+  geom_area(fill = pal[1], alpha = 0.15) +
+  geom_line(colour = pal[1], linewidth = 0.8) +
+  scale_y_continuous(labels = label_percent(accuracy = 0.1)) +
+  labs(
+    title    = "Unemployed as a share of the US population",
+    subtitle = "Monthly, 1967–2015",
+    x = NULL, y = NULL, caption = "Data: ggplot2::economics"
+  )
+```
+
+## 5. New York air quality — `airquality`
+
+```{r airquality-heat, fig.height=3.8}
+airquality |>
+  mutate(Month = factor(month.abb[Month], levels = month.abb)) |>
+  ggplot(aes(Day, Month, fill = Temp)) +
+  geom_tile(colour = "white", linewidth = 0.4) +
+  scale_fill_distiller(palette = "RdYlBu", name = "°F") +
+  scale_x_continuous(breaks = c(1, 10, 20, 31), expand = c(0, 0)) +
+  theme(legend.position = "right", legend.title = element_text(),
+        panel.grid = element_blank()) +
+  labs(
+    title = "Daily maximum temperature, May–Sep 1973",
+    x = "Day of month", y = NULL, caption = "Data: datasets::airquality"
+  )
+```
+
+## 6. A quick model — `mtcars`
+
+```{r mtcars-model}
+fit <- lm(mpg ~ wt + hp, data = mtcars)
+summary(fit)$coefficients |> round(3) |> knitr::kable()
+```
+
+```{r mtcars-plot}
+mtcars |>
+  mutate(car = rownames(mtcars), cyl = factor(cyl)) |>
+  ggplot(aes(wt, mpg, colour = cyl)) +
+  geom_smooth(aes(group = 1), method = "lm", colour = "grey40",
+              fill = "grey88", linewidth = 0.6) +
+  geom_point(size = 3) +
+  geom_text(
+    data = \(d) filter(d, mpg > 30 | wt > 5),
+    aes(label = car), vjust = -1, size = 3.2, show.legend = FALSE
+  ) +
+  scale_colour_manual(values = pal, labels = \(x) paste(x, "cyl")) +
+  labs(
+    title = "Heavier cars, fewer miles per gallon",
+    x = "Weight (1000 lb)", y = "MPG", caption = "Data: datasets::mtcars"
+  )
+```
+
+## Session info
+
+```{r session}
+sessionInfo()
+```

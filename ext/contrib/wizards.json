@@ -1,0 +1,16 @@
+{
+  "contributes": {
+    "commands": [
+      { "command": "rstudio.newProject", "title": "New Project…", "category": "RStudio" },
+      { "command": "rstudio.openProject", "title": "Open Project…", "category": "RStudio" },
+      { "command": "rstudio.openProjectNewSession", "title": "Open Project in New Session…", "category": "RStudio" },
+      { "command": "rstudio.closeProject", "title": "Close Project", "category": "RStudio" },
+      { "command": "rstudio.newFile", "title": "New File", "category": "RStudio" },
+      { "command": "rstudio.newRScript", "title": "New R Script", "category": "RStudio" },
+      { "command": "rstudio.newRMarkdown", "title": "New R Markdown…", "category": "RStudio" },
+      { "command": "rstudio.newQuartoDocument", "title": "New Quarto Document…", "category": "RStudio" },
+      { "command": "rstudio.newShinyApp", "title": "New Shiny Web App…", "category": "RStudio" },
+      { "command": "rstudio.installPackages", "title": "Install Packages…", "category": "RStudio" }
+    ]
+  }
+}

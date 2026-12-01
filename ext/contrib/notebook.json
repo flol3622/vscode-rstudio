@@ -1,0 +1,133 @@
+{
+  "commands": [
+    {
+      "command": "rstudio.notebook.runChunkAt",
+      "title": "Run Chunk",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.runAboveAt",
+      "title": "Run All Chunks Above",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.clearOutput",
+      "title": "Clear Output",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.clearAllOutput",
+      "title": "Clear All Output",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.collapseAllOutput",
+      "title": "Collapse All Output",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.expandAllOutput",
+      "title": "Expand All Output",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.toggleOutput",
+      "title": "Collapse/Expand Chunk Output",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.chunkOptions",
+      "title": "Modify Chunk Options…",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.enableInline",
+      "title": "Enable Inline Chunk Output…",
+      "category": "RStudio"
+    },
+    {
+      "command": "rstudio.notebook.visualMode",
+      "title": "Use Visual Editor",
+      "category": "RStudio",
+      "icon": "$(open-preview)"
+    }
+  ],
+  "menus": {
+    "commandPalette": [
+      {
+        "command": "rstudio.notebook.runChunkAt",
+        "when": "false"
+      },
+      {
+        "command": "rstudio.notebook.runAboveAt",
+        "when": "false"
+      },
+      {
+        "command": "rstudio.notebook.clearOutput",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      },
+      {
+        "command": "rstudio.notebook.clearAllOutput",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      },
+      {
+        "command": "rstudio.notebook.collapseAllOutput",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      },
+      {
+        "command": "rstudio.notebook.expandAllOutput",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      },
+      {
+        "command": "rstudio.notebook.toggleOutput",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      },
+      {
+        "command": "rstudio.notebook.chunkOptions",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      },
+      {
+        "command": "rstudio.notebook.enableInline",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      },
+      {
+        "command": "rstudio.notebook.visualMode",
+        "when": "editorLangId == rmd || editorLangId == quarto"
+      }
+    ],
+    "editor/title": [
+      {
+        "command": "rstudio.notebook.visualMode",
+        "when": "resourceScheme != untitled && editorLangId == rmd || resourceScheme != untitled && editorLangId == quarto",
+        "group": "navigation@9"
+      }
+    ]
+  },
+  "configuration": {
+    "properties": {
+      "rstudio.rmarkdown.chunkOutputInline": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show output inline for all R Markdown and Quarto documents (a chunk_output_type in the YAML header wins)."
+      },
+      "rstudio.rmarkdown.chunkToolbar": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show Run, Run Above and chunk options above each code chunk."
+      },
+      "rstudio.rmarkdown.notebookPreviewOnSave": {
+        "type": "boolean",
+        "default": true,
+        "description": "Write the .nb.html file when a document whose output is html_notebook is saved (from the output shown; no code is run)."
+      }
+    }
+  },
+  "keybindings": [
+    {
+      "key": "ctrl+shift+f4",
+      "mac": "cmd+shift+f4",
+      "command": "rstudio.notebook.visualMode",
+      "when": "resourceScheme != untitled && editorLangId == rmd"
+    }
+  ]
+}
